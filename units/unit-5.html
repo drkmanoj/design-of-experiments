@@ -16,8 +16,14 @@ section{background:white;border:1px solid var(--line);border-radius:18px;padding
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:center}th{background:#eaf2f7;color:var(--navy)}.tablewrap{overflow-x:auto}
 .quiz{background:#f7fbff;border:1px solid #c9dce8;border-radius:14px;padding:17px;margin:15px 0}.quiz button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;padding:10px 13px;border-radius:9px;margin:7px 0;color:var(--ink);cursor:pointer;font:inherit}.quiz button:hover{border-color:var(--teal);background:#effafa}.feedback{font-weight:700;margin-top:9px;min-height:25px}.correct{color:var(--green)}.incorrect{color:#a33}.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px}.steps li:before{content:counter(s);position:absolute;left:0;top:6px;background:var(--teal);color:#fff;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;font-weight:700}.muted{color:var(--muted);font-size:.92rem}
 footer{text-align:center;color:var(--muted);padding:28px}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}.grid2{grid-template-columns:1fr}}
+</style><style>
+.unit-path{background:#102a43;color:#fff;padding:12px 18px;display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;font:600 14px/1.4 system-ui,sans-serif}
+.unit-path a{color:#d9f4f2;text-decoration:none;padding:7px 11px;border:1px solid #54758d;border-radius:8px}
+.unit-path a:hover{background:#087e8b;color:#fff}.unit-path .home{background:#087e8b;border-color:#087e8b;color:#fff}
+.unit-path .current{background:#fff;color:#102a43;border-color:#fff}.unit-path .disabled{opacity:.42}
+@media(max-width:650px){.unit-path{justify-content:flex-start}.unit-path a{font-size:12px;padding:6px 8px}}
 </style></head>
-<body>
+<body><nav class="unit-path"><a class="home" href="../index.html">⌂ Course Home</a><a href="unit-4.html">← Previous unit</a><a class="" href="unit-1.html">Unit I · Basic Designs</a><a class="" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="current" href="unit-5.html">Unit V · Response Surface</a><span class="disabled">Next unit →</span></nav>
 <header><div class="eyebrow">M.Sc. Statistics · Course 30 · Unit V</div><h1>Response Surface Methodology</h1><p>Explore how designed experiments and regression models can be combined to understand, model and optimise a response influenced by several quantitative factors.</p></header>
 <nav><a href="../index.html">Course Home</a><a href="#intro">Introduction</a><a href="#first">First-order designs</a><a href="#steepest">Steepest ascent</a><a href="#second">Second-order designs</a><a href="#rotatable">Rotatability</a><a href="#applications">Applications</a><a href="#quiz">Knowledge check</a></nav>
 <main><div class="layout"><div>
@@ -98,4 +104,4 @@ footer{text-align:center;color:var(--muted);padding:28px}@media(max-width:850px)
 <footer>Design of Experiments · M.Sc. Statistics · Developed and academically curated by Dr. K. Manoj</footer>
 <script>
 document.querySelectorAll('.quiz').forEach(q=>{const ans=q.dataset.answer;q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const f=q.querySelector('.feedback');if(b.dataset.choice===ans){f.textContent='Correct. Well done!';f.className='feedback correct'}else{f.textContent='Not quite. Review the related concept and try again.';f.className='feedback incorrect'}}))});
-</script></body></html>
+</script><nav class="unit-path"><a class="home" href="../index.html">⌂ Return to Course Home</a><a href="unit-4.html">← Previous unit</a><span class="disabled">Next unit →</span></nav></body></html>

@@ -14,8 +14,14 @@ main{max-width:1120px;margin:28px auto;padding:0 20px}.layout{display:grid;grid-
 section{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 20px;box-shadow:0 4px 18px #102a4308}h2{color:var(--navy);margin-top:0;font-size:1.55rem}h3{color:#12616b;margin-top:1.5rem}p{margin:.65rem 0}li{margin:.35rem 0}.tag{display:inline-block;background:#e4f5f4;color:#08656d;border-radius:20px;padding:3px 10px;font-size:.78rem;font-weight:700}.callout{border-left:4px solid var(--teal);background:#effafa;padding:14px 17px;border-radius:8px;margin:16px 0}.warning{border-left-color:var(--gold);background:#fff9e8}.formula{background:#f2f6fa;border:1px solid var(--line);padding:14px;border-radius:10px;overflow-x:auto;font-family:Georgia,serif;font-size:1.05rem;text-align:center;margin:12px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mini{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:16px}.mini h3{margin-top:0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:center}th{background:#eaf2f7;color:var(--navy)}.diagram{background:#f8fbfd;border:1px solid var(--line);border-radius:14px;padding:12px;margin:16px 0;text-align:center}.diagram svg{max-width:100%;height:auto}.quiz{background:#f7fbff;border:1px solid #c9dce8;border-radius:14px;padding:17px;margin:15px 0}.quiz button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;padding:10px 13px;border-radius:9px;margin:7px 0;color:var(--ink);cursor:pointer;font:inherit}.quiz button:hover{border-color:var(--teal);background:#effafa}.feedback{font-weight:700;margin-top:9px;min-height:25px}.correct{color:var(--green)}.incorrect{color:#a33}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:8px 0 8px 44px}.steps li:before{content:counter(step);position:absolute;left:0;top:6px;background:var(--teal);color:white;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;font-weight:700}.muted{color:var(--muted);font-size:.92rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:2px;font-size:.85rem}footer{text-align:center;color:var(--muted);padding:28px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}.grid2{grid-template-columns:1fr}}
 </style>
-</head>
-<body>
+<style>
+.unit-path{background:#102a43;color:#fff;padding:12px 18px;display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;font:600 14px/1.4 system-ui,sans-serif}
+.unit-path a{color:#d9f4f2;text-decoration:none;padding:7px 11px;border:1px solid #54758d;border-radius:8px}
+.unit-path a:hover{background:#087e8b;color:#fff}.unit-path .home{background:#087e8b;border-color:#087e8b;color:#fff}
+.unit-path .current{background:#fff;color:#102a43;border-color:#fff}.unit-path .disabled{opacity:.42}
+@media(max-width:650px){.unit-path{justify-content:flex-start}.unit-path a{font-size:12px;padding:6px 8px}}
+</style></head>
+<body><nav class="unit-path"><a class="home" href="../index.html">⌂ Course Home</a><a href="unit-3.html">← Previous unit</a><a class="" href="unit-1.html">Unit I · Basic Designs</a><a class="" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="current" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="" href="unit-5.html">Unit V · Response Surface</a><a href="unit-5.html">Next unit →</a></nav>
 <header>
  <div class="eyebrow">M.Sc. Statistics · Course 30 · Unit IV</div>
  <h1>Nested and Split-Plot Designs</h1>
@@ -203,4 +209,4 @@ document.querySelectorAll('.quiz').forEach(q=>{
  }));
 });
 </script>
-</body></html>
+<nav class="unit-path"><a class="home" href="../index.html">⌂ Return to Course Home</a><a href="unit-3.html">← Previous unit</a><a href="unit-5.html">Next unit →</a></nav></body></html>

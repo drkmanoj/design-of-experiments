@@ -44,8 +44,14 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:.9rem}
 
 @media(max-width:850px){main{grid-template-columns:1fr}aside{order:-1}aside .card{position:static} }
 </style>
-</head>
-<body>
+<style>
+.unit-path{background:#102a43;color:#fff;padding:12px 18px;display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;font:600 14px/1.4 system-ui,sans-serif}
+.unit-path a{color:#d9f4f2;text-decoration:none;padding:7px 11px;border:1px solid #54758d;border-radius:8px}
+.unit-path a:hover{background:#087e8b;color:#fff}.unit-path .home{background:#087e8b;border-color:#087e8b;color:#fff}
+.unit-path .current{background:#fff;color:#102a43;border-color:#fff}.unit-path .disabled{opacity:.42}
+@media(max-width:650px){.unit-path{justify-content:flex-start}.unit-path a{font-size:12px;padding:6px 8px}}
+</style></head>
+<body><nav class="unit-path"><a class="home" href="../index.html">⌂ Course Home</a><span class="disabled">← Previous unit</span><a class="current" href="unit-1.html">Unit I · Basic Designs</a><a class="" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="" href="unit-5.html">Unit V · Response Surface</a><a href="unit-2.html">Next unit →</a></nav>
 <header>
 <div class="eyebrow">M.Sc. Statistics · Course 30 · Design of Experiments</div>
 <h1>Unit I: Basic Experimental Designs</h1>
@@ -275,5 +281,5 @@ q6:"G is the grand total of the available observed values, excluding the missing
 };
 function check(btn){const box=btn.closest('.quiz');const selected=box.querySelector('input:checked');const out=box.querySelector('.feedback');if(!selected){out.style.display='block';out.textContent='Please select an option first.';return;}const correct=selected.value===box.dataset.answer;out.style.display='block';out.innerHTML=(correct?'✓ Good reasoning. ':'Not quite. ')+explanations[box.querySelector('input').name];out.style.background=correct?'#eaf4ee':'#fff4e5';}
 </script>
-</body>
+<nav class="unit-path"><a class="home" href="../index.html">⌂ Return to Course Home</a><span class="disabled">← Previous unit</span><a href="unit-2.html">Next unit →</a></nav></body>
 </html>
