@@ -1,1 +1,279 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit I: Review of Basic Designs</title><link rel="stylesheet" href="../assets/style.css"></head><body><header class="top"><div class="nav"><a class="brand" href="../index.html"><span class="logo">▥</span><span><b>Design of Experiments</b><small>M.Sc. Statistics – Online Learning Resource</small></span></a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="links"><a href="../index.html">⌂ Home</a><a href="index.html#course-info">Course</a><div class="dropdown"><button class="dropbtn">Course Modules ﹀</button><div class="dropmenu"><a href="unit-1.html"><b>UNIT I</b> Review of Basic Designs</a><a href="unit-2.html"><b>UNIT II</b> Factorial Experiments</a><a href="unit-3.html"><b>UNIT III</b> General Block Designs</a><a href="unit-4.html"><b>UNIT IV</b> Nested and Split-Plot Designs</a><a href="unit-5.html"><b>UNIT V</b> Response Surface Methodology</a></div></div><a href="../practicals/r-practicals.html">Practicals</a><a href="../interactive/index.html">Interactive</a><a href="../examples/index.html">Assessment</a><a href="../resources/index.html">Resources</a></nav></div></header><section class="pagehero"><div class="crumb"><a href="../index.html">Home</a> / Course Modules / Unit I</div><h1>Unit I: Review of Basic Designs</h1><p>M.Sc. Statistics · Design of Experiments · 12 hours</p></section><main class="content"><div class="grid"><div><section class="card"><h2>Unit Overview</h2><p>This unit organises the approved M.Sc. Statistics syllabus (2026–2027) into a sequence for lectures, tutorials and independent study.</p><span class="tag">Syllabus aligned</span> <span class="tag">12 hours</span></section><section class="card"><h2>Review of basic designs</h2><ul><li>Principles of experimental design: randomisation, replication and local control</li><li>Completely Randomized Design (CRD), Randomized Block Design (RBD) and Latin Square Design (LSD)</li><li>Linear model representation, assumptions and analysis of variance</li></ul><div class="topic"><b>Learning focus:</b> Identify the design structure, formulate the appropriate model and error term, and interpret the analysis.</div></section><section class="card"><h2>Orthogonal Latin squares and Hyper Graeco-Latin squares</h2><ul><li>Orthogonality and construction of orthogonal Latin squares</li><li>Graeco-Latin and Hyper Graeco-Latin square arrangements</li><li>Analysis of variance and interpretation</li></ul><div class="topic"><b>Learning focus:</b> Identify the design structure, formulate the appropriate model and error term, and interpret the analysis.</div></section><section class="card"><h2>Multiple comparisons and multiple range tests</h2><ul><li>Pairwise comparisons after ANOVA</li><li>Family-wise error and multiple-comparison considerations</li><li>Multiple range test procedures</li></ul><div class="topic"><b>Learning focus:</b> Identify the design structure, formulate the appropriate model and error term, and interpret the analysis.</div></section><section class="card"><h2>Missing plot technique</h2><ul><li>Estimation of a missing observation in standard layouts</li><li>Adjustment to sums of squares and degrees of freedom</li><li>Assumptions and interpretation</li></ul><div class="topic"><b>Learning focus:</b> Identify the design structure, formulate the appropriate model and error term, and interpret the analysis.</div></section></div><aside><section class="card"><h2>Course Modules</h2><a class="resource" href="unit-1.html">Unit 1 · Review of Basic Designs</a><a class="resource" href="unit-2.html">Unit 2 · Factorial Experiments</a><a class="resource" href="unit-3.html">Unit 3 · General Block Designs</a><a class="resource" href="unit-4.html">Unit 4 · Nested and Split-Plot Designs</a><a class="resource" href="unit-5.html">Unit 5 · Response Surface Methodology</a></section><section class="card"><h2>Study checklist</h2><ul><li>Study the topic notes.</li><li>Work through numerical examples.</li><li>Practise relevant R/Python analysis.</li><li>Complete the unit self-assessment.</li></ul></section><div class="callout">Detailed derivations, validated numerical examples and practical code will be developed topic by topic.</div></aside></div></main><footer><strong>Developed and academically curated by Dr. K. Manoj</strong><br>Assistant Professor of Statistics · Department of Statistics · School of Mathematical Sciences<br>Manonmaniam Sundaranar University, Tirunelveli, Tamil Nadu, India<small>Design of Experiments · M.Sc. Statistics · Syllabus Version 2026–2027</small></footer><script src="../assets/script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit I | Basic Experimental Designs</title>
+<style>
+:root{--navy:#142d4e;--teal:#287f83;--ink:#263445;--muted:#617184;--pale:#edf4f5;--line:#dbe4e8;--gold:#f2bd55}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f6f8fa;line-height:1.68}
+header{background:linear-gradient(120deg,#142d4e,#20566a);color:white;padding:42px max(22px,calc((100% - 1120px)/2))}
+header .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:#b9d9dc;font-weight:700}
+header h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.15;margin:.45rem 0}
+header p{max-width:760px;color:#e0edf0;margin:0}
+nav{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--line);padding:10px max(18px,calc((100% - 1120px)/2));display:flex;gap:8px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--navy);padding:7px 11px;border-radius:8px;font-size:.9rem;font-weight:650}
+nav a:hover{background:var(--pale)}
+main{max-width:1120px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:22px}
+article,aside{min-width:0}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:24px;margin-bottom:18px;box-shadow:0 3px 12px #142d4e08}
+h2{color:var(--navy);font-size:1.55rem;margin:0 0 12px}h3{color:#1e6870;margin:22px 0 8px;font-size:1.16rem}h4{margin:14px 0 5px;color:var(--navy)}
+.lead{font-size:1.08rem;color:#46586a}.tag{display:inline-block;background:#e5f1f1;color:#1b656a;padding:3px 9px;border-radius:20px;font-size:.78rem;font-weight:700}
+.callout{border-left:4px solid var(--teal);background:#edf5f5;padding:13px 16px;border-radius:0 9px 9px 0;margin:14px 0}
+.example{background:#f7f9fb;border:1px solid var(--line);padding:15px;border-radius:11px;margin:13px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}th,td{border:1px solid var(--line);padding:9px;text-align:center}th{background:#edf3f5;color:var(--navy)}
+.math{font-family:Cambria,Georgia,serif;background:#f4f6f8;padding:10px 12px;border-radius:8px;overflow-x:auto}
+ul,ol{padding-left:22px}.small{font-size:.9rem;color:var(--muted)}
+.quiz{border:1px solid #cbdde0;border-radius:12px;padding:16px;margin:16px 0;background:#fbfdfd}
+.quiz button,.reveal{border:0;background:var(--navy);color:white;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:650;margin-top:8px}
+.quiz label{display:block;padding:7px 9px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.feedback{display:none;margin-top:10px;padding:11px;border-radius:8px;background:#eaf3f3}
+aside .card{position:sticky;top:68px;padding:18px}aside a{display:block;color:#245e68;text-decoration:none;padding:5px 0}
+.progress{height:7px;background:#e7ecef;border-radius:10px;overflow:hidden}.progress span{display:block;width:18%;height:100%;background:var(--teal)}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:.9rem}
+
+.visual-panel{margin:16px 0;padding:15px;border:1px solid #dbe4e8;border-radius:12px;background:linear-gradient(180deg,#fbfdfd,#f3f7f8)}
+.visual-title{font-weight:750;color:#142d4e;margin-bottom:8px}
+.diagram{width:100%;height:auto;display:block}
+.diagram text{font-family:Arial,sans-serif;fill:#263445}
+.diagram .head{font-weight:700;fill:#142d4e}
+.diagram .cell{stroke:#fff;stroke-width:3}
+.diagram .a{fill:#d8eceb}.diagram .b{fill:#dce7f5}.diagram .c{fill:#f9e8c9}.diagram .d{fill:#eadff3}
+.diagram .block{fill:#edf4f5;stroke:#a9c4c8;stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:.85rem;color:#526476}
+.legend span{padding:3px 8px;border-radius:6px;background:#edf2f5}
+
+@media(max-width:850px){main{grid-template-columns:1fr}aside{order:-1}aside .card{position:static} }
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">M.Sc. Statistics · Course 30 · Design of Experiments</div>
+<h1>Unit I: Basic Experimental Designs</h1>
+<p>Learn how statisticians plan fair experiments, compare treatments and make reliable decisions — using familiar examples, guided calculations and short knowledge checks.</p>
+<p style="margin-top:18px"><span class="tag">12 hours</span> &nbsp; <span class="tag">Concepts + examples + practice</span></p>
+</header>
+<nav>
+<a href="#start">Start here</a><a href="#principles">Principles</a><a href="#designs">Basic designs</a><a href="#anova">ANOVA</a><a href="#latin">Latin squares</a><a href="#hyper">Hyper Graeco-Latin</a><a href="#comparison">Comparisons</a><a href="#missing">Missing plots</a><a href="#review">Review</a>
+</nav>
+<main>
+<article>
+<section class="card" id="start">
+<h2>Welcome to Unit I</h2>
+<p class="lead">Suppose an agricultural scientist wants to find out which of three fertilizers gives the highest crop yield. The scientist cannot simply apply one fertilizer to the best field and another to a poor field. Soil fertility, sunlight and water may also influence yield.</p>
+<div class="callout"><b>Big question:</b> How can we plan an experiment so that differences in the observed results can be attributed as fairly as possible to the treatments?</div>
+<h3>By the end of this unit, you should be able to</h3>
+<ul>
+<li>Explain the basic principles and purposes of experimental design.</li>
+<li>Distinguish completely randomized, randomized block and Latin square designs.</li>
+<li>Set up and interpret the analysis of variance (ANOVA) for relevant designs.</li>
+<li>Explain orthogonal Latin squares and the structure of Hyper Graeco-Latin squares.</li>
+<li>Understand multiple comparisons and multiple range tests.</li>
+<li>Explain the missing plot technique and its assumptions.</li>
+</ul>
+<h3>Learning route</h3>
+<ol><li>Why design an experiment?</li><li>Randomization, replication and local control</li><li>Basic designs and ANOVA</li><li>Latin square extensions</li><li>Comparing treatment means</li><li>Missing observations in designed experiments</li></ol>
+</section>
+
+<section class="card" id="principles">
+<h2>1. Principles of experimental design</h2>
+<h3>1.1 Experimental unit, treatment and response</h3>
+<p>Consider a study comparing four teaching methods. A class section may receive one teaching method, and the examination score may be recorded as the response.</p>
+<ul><li><b>Experimental unit:</b> the smallest unit to which a treatment is independently assigned.</li><li><b>Treatment:</b> the condition or intervention being studied, such as a teaching method or fertilizer type.</li><li><b>Response variable:</b> the outcome measured, such as crop yield or test score.</li><li><b>Experimental error:</b> variation among observations that is not explained by the effects represented in the model.</li></ul>
+<h3>1.2 Three fundamental principles</h3>
+<div class="example"><h4>Randomization</h4><p>Assign treatments to experimental units by a chance mechanism. This reduces systematic allocation bias and supports valid statistical inference.</p><p><b>Example:</b> randomly assign the four fertilizers to the plots rather than always assigning Fertilizer A to the plots nearest the water source.</p></div>
+<div class="example"><h4>Replication</h4><p>Apply each treatment to multiple experimental units. Replication helps estimate experimental error and improves the precision of treatment comparisons.</p><p><b>Example:</b> test each fertilizer on five separate plots, rather than on only one plot.</p></div>
+<div class="example"><h4>Local control</h4><p>Group similar experimental units or account for known nuisance variation to improve precision.</p><p><b>Example:</b> divide a field into blocks according to soil fertility and compare all fertilizers within each block.</p></div>
+<div class="callout"><b>Remember:</b> randomization protects against systematic bias; replication provides information about variability; local control reduces the effect of identifiable nuisance variation.</div>
+<div class="visual-panel">
+<div class="visual-title">Visual summary: three principles working together</div>
+<svg class="diagram" viewBox="0 0 720 210" role="img" aria-label="Three connected principles: randomization, replication and local control">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#287f83"/></marker></defs>
+<rect x="12" y="24" width="210" height="142" rx="14" fill="#e4f1f1" stroke="#9cc6c8"/>
+<rect x="255" y="24" width="210" height="142" rx="14" fill="#e8eef8" stroke="#aabbd9"/>
+<rect x="498" y="24" width="210" height="142" rx="14" fill="#fbf0dc" stroke="#e2c58d"/>
+<text x="117" y="58" text-anchor="middle" class="head" font-size="18">Randomization</text>
+<g transform="translate(55 78)"><rect x="0" y="0" width="35" height="28" rx="5" fill="#287f83"/><rect x="42" y="0" width="35" height="28" rx="5" fill="#557aa5"/><rect x="84" y="0" width="35" height="28" rx="5" fill="#c58a32"/><text x="17" y="19" text-anchor="middle" fill="white" style="fill:white" font-size="12">A</text><text x="59" y="19" text-anchor="middle" fill="white" style="fill:white" font-size="12">B</text><text x="101" y="19" text-anchor="middle" fill="white" style="fill:white" font-size="12">C</text></g>
+<text x="117" y="137" text-anchor="middle" font-size="12">Assign by chance</text>
+<text x="360" y="58" text-anchor="middle" class="head" font-size="18">Replication</text>
+<g transform="translate(294 78)" fill="#557aa5"><circle cx="12" cy="12" r="10"/><circle cx="48" cy="12" r="10"/><circle cx="84" cy="12" r="10"/><circle cx="120" cy="12" r="10"/><text x="66" y="48" text-anchor="middle" font-size="12" fill="#263445">Repeat treatments</text></g>
+<text x="603" y="58" text-anchor="middle" class="head" font-size="18">Local control</text>
+<g transform="translate(535 78)"><rect x="0" y="0" width="50" height="32" rx="5" fill="#e0c58f"/><rect x="58" y="0" width="50" height="32" rx="5" fill="#e0c58f"/><text x="25" y="21" text-anchor="middle" font-size="12">Block 1</text><text x="83" y="21" text-anchor="middle" font-size="12">Block 2</text></g>
+<text x="603" y="137" text-anchor="middle" font-size="12">Group similar units</text>
+<path d="M225 95 H249 M468 95 H492" stroke="#287f83" stroke-width="2.5" marker-end="url(#arr)"/>
+</svg>
+</div>
+<div class="quiz" data-answer="b"><b>Check your understanding 1</b><p>A researcher tests a new teaching method in only one class and compares it with a different method in another class. The classes differ greatly in prior achievement. Which principle is most directly relevant to controlling this known difference?</p><label><input type="radio" name="q1" value="a"> Replication only</label><label><input type="radio" name="q1" value="b"> Local control</label><label><input type="radio" name="q1" value="c"> Increasing the number of response variables</label><button onclick="check(this)">Check answer</button><div class="feedback"></div></div>
+</section>
+
+<section class="card" id="designs">
+<h2>2. Review of basic designs</h2>
+<h3>2.1 Completely Randomized Design (CRD)</h3>
+<p>CRD is suitable when the experimental units are reasonably homogeneous. Treatments are assigned completely at random to the units.</p>
+<div class="example"><b>Example:</b> 15 similar laboratory containers are available. Three nutrient solutions are compared, with each solution assigned randomly to five containers.</div>
+<p><b>Model:</b></p><div class="math">Yᵢⱼ = μ + τᵢ + εᵢⱼ, &nbsp; i = 1,…,t; j = 1,…,rᵢ</div>
+<p>Here μ is the overall mean, τᵢ is the effect of treatment i, and εᵢⱼ is the random error. Under the usual fixed-effects ANOVA model, errors are independent with mean zero and common variance.</p>
+<h3>2.2 Randomized Complete Block Design (RCBD)</h3>
+<p>Use RCBD when experimental units can be grouped into relatively homogeneous blocks. Every block receives every treatment once.</p>
+<div class="example"><b>Example:</b> A field is divided into four blocks based on a fertility gradient. Each block contains all three fertilizer treatments, assigned in random order.</div>
+<table><tr><th>Block</th><th>Plot 1</th><th>Plot 2</th><th>Plot 3</th></tr><tr><td>1</td><td>A</td><td>C</td><td>B</td></tr><tr><td>2</td><td>B</td><td>A</td><td>C</td></tr><tr><td>3</td><td>C</td><td>B</td><td>A</td></tr><tr><td>4</td><td>A</td><td>B</td><td>C</td></tr></table>
+<p class="small">Illustrative randomized layout only; an actual experiment must generate its allocation using a documented randomization procedure.</p>
+<p><b>Model:</b></p><div class="math">Yᵢⱼ = μ + τᵢ + βⱼ + εᵢⱼ</div>
+<p>βⱼ represents the effect of block j. The treatment comparison is made after accounting for block-to-block variation.</p>
+<h3>2.3 Choosing between CRD and RCBD</h3>
+<table><tr><th>Feature</th><th>CRD</th><th>RCBD</th></tr><tr><td>Experimental units</td><td>Relatively homogeneous</td><td>Can be grouped into blocks</td></tr><tr><td>Control of nuisance variation</td><td>No explicit blocking</td><td>Blocks account for a known source</td></tr><tr><td>Layout</td><td>All assignments randomized</td><td>Every block contains all treatments</td></tr></table>
+
+<div class="visual-panel">
+<div class="visual-title">Visual comparison: CRD and RCBD layouts</div>
+<svg class="diagram" viewBox="0 0 720 260" role="img" aria-label="CRD random allocation compared with RCBD blocks containing all treatments">
+<text x="170" y="25" text-anchor="middle" class="head" font-size="17">CRD: random allocation</text>
+<text x="545" y="25" text-anchor="middle" class="head" font-size="17">RCBD: complete treatments in each block</text>
+<g transform="translate(45 48)">
+<rect class="cell a" x="0" y="0" width="55" height="40" rx="7"/><text x="27" y="25" text-anchor="middle" font-weight="700">A</text><rect class="cell c" x="62" y="0" width="55" height="40" rx="7"/><text x="89" y="25" text-anchor="middle" font-weight="700">C</text><rect class="cell b" x="124" y="0" width="55" height="40" rx="7"/><text x="151" y="25" text-anchor="middle" font-weight="700">B</text><rect class="cell a" x="186" y="0" width="55" height="40" rx="7"/><text x="213" y="25" text-anchor="middle" font-weight="700">A</text><rect class="cell b" x="0" y="48" width="55" height="40" rx="7"/><text x="27" y="73" text-anchor="middle" font-weight="700">B</text><rect class="cell a" x="62" y="48" width="55" height="40" rx="7"/><text x="89" y="73" text-anchor="middle" font-weight="700">A</text><rect class="cell c" x="124" y="48" width="55" height="40" rx="7"/><text x="151" y="73" text-anchor="middle" font-weight="700">C</text><rect class="cell b" x="186" y="48" width="55" height="40" rx="7"/><text x="213" y="73" text-anchor="middle" font-weight="700">B</text><rect class="cell c" x="0" y="96" width="55" height="40" rx="7"/><text x="27" y="121" text-anchor="middle" font-weight="700">C</text><rect class="cell b" x="62" y="96" width="55" height="40" rx="7"/><text x="89" y="121" text-anchor="middle" font-weight="700">B</text><rect class="cell a" x="124" y="96" width="55" height="40" rx="7"/><text x="151" y="121" text-anchor="middle" font-weight="700">A</text><rect class="cell c" x="186" y="96" width="55" height="40" rx="7"/><text x="213" y="121" text-anchor="middle" font-weight="700">C</text>
+</g>
+<g transform="translate(405 48)">
+<rect class="block" x="0" y="0" width="250" height="42" rx="7"/><rect class="cell a" x="8" y="5" width="70" height="32" rx="5"/><text x="43" y="26" text-anchor="middle" font-weight="700">A</text><rect class="cell b" x="86" y="5" width="70" height="32" rx="5"/><text x="121" y="26" text-anchor="middle" font-weight="700">B</text><rect class="cell c" x="164" y="5" width="70" height="32" rx="5"/><text x="199" y="26" text-anchor="middle" font-weight="700">C</text><rect class="block" x="0" y="48" width="250" height="42" rx="7"/><rect class="cell b" x="8" y="53" width="70" height="32" rx="5"/><text x="43" y="74" text-anchor="middle" font-weight="700">B</text><rect class="cell c" x="86" y="53" width="70" height="32" rx="5"/><text x="121" y="74" text-anchor="middle" font-weight="700">C</text><rect class="cell a" x="164" y="53" width="70" height="32" rx="5"/><text x="199" y="74" text-anchor="middle" font-weight="700">A</text><rect class="block" x="0" y="96" width="250" height="42" rx="7"/><rect class="cell c" x="8" y="101" width="70" height="32" rx="5"/><text x="43" y="122" text-anchor="middle" font-weight="700">C</text><rect class="cell a" x="86" y="101" width="70" height="32" rx="5"/><text x="121" y="122" text-anchor="middle" font-weight="700">A</text><rect class="cell b" x="164" y="101" width="70" height="32" rx="5"/><text x="199" y="122" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="170" y="225" text-anchor="middle" font-size="12">Treatments are randomized over units</text>
+<text x="530" y="225" text-anchor="middle" font-size="12">Each block receives A, B and C once</text>
+</svg>
+<div class="legend"><span>A = Treatment A</span><span>B = Treatment B</span><span>C = Treatment C</span></div>
+</div>
+<div class="quiz" data-answer="c"><b>Check your understanding 2</b><p>A greenhouse has benches with noticeably different light levels. Each bench can hold all four treatments. Which design is a natural choice?</p><label><input type="radio" name="q2" value="a"> Completely randomized design without blocks</label><label><input type="radio" name="q2" value="b"> One-factor observational study</label><label><input type="radio" name="q2" value="c"> Randomized complete block design</label><label><input type="radio" name="q2" value="d"> A design with no replication or randomization</label><button onclick="check(this)">Check answer</button><div class="feedback"></div></div>
+</section>
+
+<section class="card" id="anova">
+<h2>3. Analysis of variance (ANOVA)</h2>
+<p>ANOVA separates total variation into components associated with sources in the experimental design. It tests whether the treatment means can reasonably be regarded as equal.</p>
+<h3>3.1 One-way ANOVA: CRD</h3>
+<p>For t treatments and N observations, the total sum of squares is partitioned into treatment and error sums of squares:</p>
+<div class="math">SST = SS<sub>Treatments</sub> + SS<sub>Error</sub></div>
+<table><tr><th>Source</th><th>Degrees of freedom</th><th>Mean square</th><th>F statistic</th></tr><tr><td>Treatments</td><td>t − 1</td><td>SS<sub>Tr</sub>/(t−1)</td><td>MS<sub>Tr</sub>/MSE</td></tr><tr><td>Error</td><td>N − t</td><td>SSE/(N−t)</td><td>—</td></tr><tr><td>Total</td><td>N − 1</td><td>—</td><td>—</td></tr></table>
+<p><b>Hypotheses:</b> H₀: μ₁ = μ₂ = … = μₜ; H₁: at least one treatment mean differs.</p>
+<h3>3.2 Worked example</h3>
+<p>Suppose three teaching methods are tested, with four students randomly assigned to each method. The scores are:</p>
+<table><tr><th>Method A</th><th>Method B</th><th>Method C</th></tr><tr><td>8</td><td>6</td><td>9</td></tr><tr><td>9</td><td>7</td><td>10</td></tr><tr><td>6</td><td>5</td><td>8</td></tr><tr><td>7</td><td>6</td><td>9</td></tr></table>
+<p>The treatment means are A = 7.5, B = 6.0 and C = 9.0. The grand mean is 7.5.</p>
+<div class="math">SS<sub>Treatments</sub> = 4[(7.5−7.5)² + (6−7.5)² + (9−7.5)²] = 18</div>
+<p>Within-treatment sum of squares is 5, so total sum of squares is 23. Degrees of freedom are 2 for treatments and 9 for error.</p>
+<table><tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th></tr><tr><td>Treatments</td><td>18</td><td>2</td><td>9</td><td>16.2</td></tr><tr><td>Error</td><td>5</td><td>9</td><td>0.5556</td><td>—</td></tr><tr><td>Total</td><td>23</td><td>11</td><td>—</td><td>—</td></tr></table>
+<p>At the 5% significance level, the critical value F(2,9) is approximately 4.26. Since 16.2 is greater than 4.26, reject H₀. The data provide evidence that not all three population means are equal.</p>
+<div class="callout"><b>Important interpretation:</b> A significant ANOVA result tells us that at least one mean differs. It does not, by itself, identify which pairs differ. A suitable multiple-comparison procedure may be needed.</div>
+
+<div class="visual-panel">
+<div class="visual-title">How ANOVA partitions total variation</div>
+<svg class="diagram" viewBox="0 0 700 170" role="img" aria-label="Total sum of squares is partitioned into treatment and error sums of squares">
+<rect x="235" y="8" width="230" height="42" rx="9" fill="#142d4e"/>
+<text x="350" y="35" text-anchor="middle" style="fill:white" font-weight="700" font-size="16">Total variation (SST)</text>
+<path d="M350 50 V76 M350 76 H170 V95 M350 76 H530 V95" fill="none" stroke="#287f83" stroke-width="2.5"/>
+<rect x="55" y="95" width="230" height="48" rx="9" fill="#d8eceb" stroke="#9cc6c8"/>
+<rect x="415" y="95" width="230" height="48" rx="9" fill="#dce7f5" stroke="#aabbd9"/>
+<text x="170" y="124" text-anchor="middle" class="head" font-size="15">Treatment variation</text>
+<text x="530" y="124" text-anchor="middle" class="head" font-size="15">Error variation</text>
+<text x="350" y="161" text-anchor="middle" font-size="12">SST = SS(Treatments) + SS(Error)</text>
+</svg>
+</div>
+<h3>3.3 ANOVA for RCBD</h3>
+<p>For t treatments and b blocks, the total variation is partitioned into treatment, block and error components.</p>
+<table><tr><th>Source</th><th>Degrees of freedom</th></tr><tr><td>Treatments</td><td>t − 1</td></tr><tr><td>Blocks</td><td>b − 1</td></tr><tr><td>Error</td><td>(t − 1)(b − 1)</td></tr><tr><td>Total</td><td>tb − 1</td></tr></table>
+<p><b>Model:</b> Yᵢⱼ = μ + τᵢ + βⱼ + εᵢⱼ. The treatment F-ratio is MS<sub>Treatments</sub>/MS<sub>Error</sub>.</p>
+<div class="quiz" data-answer="a"><b>Check your understanding 3</b><p>A one-way CRD has 4 treatments and 20 observations in total. What are the treatment and error degrees of freedom?</p><label><input type="radio" name="q3" value="a"> 3 and 16</label><label><input type="radio" name="q3" value="b"> 4 and 15</label><label><input type="radio" name="q3" value="c"> 3 and 19</label><label><input type="radio" name="q3" value="d"> 19 and 3</label><button onclick="check(this)">Check answer</button><div class="feedback"></div></div>
+</section>
+
+<section class="card" id="latin">
+<h2>4. Latin square designs</h2>
+<h3>4.1 Why use a Latin square?</h3>
+<p>Sometimes two nuisance sources of variation must be controlled. For example, crop yield may vary both from north to south across a field and from east to west. A Latin square design controls two blocking directions while comparing treatments.</p>
+<p>A Latin square of order p has p rows, p columns and p treatments. Each treatment appears exactly once in every row and exactly once in every column.</p>
+<h3>4.2 Example: a 4 × 4 Latin square</h3>
+<table><tr><th></th><th>Column 1</th><th>Column 2</th><th>Column 3</th><th>Column 4</th></tr><tr><th>Row 1</th><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><th>Row 2</th><td>B</td><td>A</td><td>D</td><td>C</td></tr><tr><th>Row 3</th><td>C</td><td>D</td><td>A</td><td>B</td></tr><tr><th>Row 4</th><td>D</td><td>C</td><td>B</td><td>A</td></tr></table>
+<div class="visual-panel">
+<div class="visual-title">Read the Latin square in two directions</div>
+<svg class="diagram" viewBox="0 0 650 235" role="img" aria-label="Latin square grid with row and column blocking directions">
+<g transform="translate(50 20)">
+<rect class="cell a" x="0" y="0" width="50" height="39" rx="5"/><text x="25" y="25" text-anchor="middle" font-weight="700">A</text><rect class="cell b" x="54" y="0" width="50" height="39" rx="5"/><text x="79" y="25" text-anchor="middle" font-weight="700">B</text><rect class="cell c" x="108" y="0" width="50" height="39" rx="5"/><text x="133" y="25" text-anchor="middle" font-weight="700">C</text><rect class="cell d" x="162" y="0" width="50" height="39" rx="5"/><text x="187" y="25" text-anchor="middle" font-weight="700">D</text><rect class="cell b" x="0" y="43" width="50" height="39" rx="5"/><text x="25" y="68" text-anchor="middle" font-weight="700">B</text><rect class="cell a" x="54" y="43" width="50" height="39" rx="5"/><text x="79" y="68" text-anchor="middle" font-weight="700">A</text><rect class="cell d" x="108" y="43" width="50" height="39" rx="5"/><text x="133" y="68" text-anchor="middle" font-weight="700">D</text><rect class="cell c" x="162" y="43" width="50" height="39" rx="5"/><text x="187" y="68" text-anchor="middle" font-weight="700">C</text><rect class="cell c" x="0" y="86" width="50" height="39" rx="5"/><text x="25" y="111" text-anchor="middle" font-weight="700">C</text><rect class="cell d" x="54" y="86" width="50" height="39" rx="5"/><text x="79" y="111" text-anchor="middle" font-weight="700">D</text><rect class="cell a" x="108" y="86" width="50" height="39" rx="5"/><text x="133" y="111" text-anchor="middle" font-weight="700">A</text><rect class="cell b" x="162" y="86" width="50" height="39" rx="5"/><text x="187" y="111" text-anchor="middle" font-weight="700">B</text><rect class="cell d" x="0" y="129" width="50" height="39" rx="5"/><text x="25" y="154" text-anchor="middle" font-weight="700">D</text><rect class="cell c" x="54" y="129" width="50" height="39" rx="5"/><text x="79" y="154" text-anchor="middle" font-weight="700">C</text><rect class="cell b" x="108" y="129" width="50" height="39" rx="5"/><text x="133" y="154" text-anchor="middle" font-weight="700">B</text><rect class="cell a" x="162" y="129" width="50" height="39" rx="5"/><text x="187" y="154" text-anchor="middle" font-weight="700">A</text>
+</g>
+<path d="M290 25 H320 M290 68 H320 M290 111 H320 M290 154 H320" stroke="#287f83" stroke-width="2"/>
+<text x="335" y="47" class="head" font-size="16">Rows</text><text x="335" y="68" font-size="13">Each treatment appears once</text>
+<path d="M85 205 V185 M139 205 V185 M193 205 V185 M247 205 V185" stroke="#c58a32" stroke-width="2"/>
+<text x="335" y="125" class="head" font-size="16">Columns</text><text x="335" y="146" font-size="13">Each treatment appears once</text>
+<text x="335" y="184" font-size="12">Two blocking directions are controlled.</text>
+</svg>
+</div>
+<p>Check the structure: every row contains A, B, C and D once; every column also contains each treatment once.</p>
+<h3>4.3 Statistical model and ANOVA</h3>
+<div class="math">Yᵢⱼₖ = μ + ρᵢ + κⱼ + τₖ + εᵢⱼₖ</div>
+<p>Here ρᵢ is the row effect, κⱼ is the column effect, and τₖ is the treatment effect. The standard Latin square ANOVA table is:</p>
+<table><tr><th>Source</th><th>Degrees of freedom</th></tr><tr><td>Rows</td><td>p − 1</td></tr><tr><td>Columns</td><td>p − 1</td></tr><tr><td>Treatments</td><td>p − 1</td></tr><tr><td>Error</td><td>(p − 1)(p − 2)</td></tr><tr><td>Total</td><td>p² − 1</td></tr></table>
+<p>The treatment F-test is MS<sub>Treatments</sub>/MS<sub>Error</sub>. The usual model assumes additive row, column and treatment effects, with independent errors of common variance.</p>
+<h3>4.4 Orthogonal Latin squares</h3>
+<p>Two Latin squares of the same order are orthogonal if, when superimposed, every ordered pair of symbols occurs exactly once. Orthogonality allows two treatment classifications to be arranged so their combinations are evenly represented.</p>
+<div class="example"><b>Illustration:</b> Superimpose two 3 × 3 squares. If the ordered pairs are AB, AC, BA, BC, CA, CB, etc., each possible pair must appear once; repeated pairs mean the squares are not orthogonal.</div>
+<div class="quiz" data-answer="d"><b>Check your understanding 4</b><p>In a Latin square of order 5, how many times does each treatment appear in each row?</p><label><input type="radio" name="q4" value="a"> Zero times</label><label><input type="radio" name="q4" value="b"> Twice</label><label><input type="radio" name="q4" value="c"> Five times</label><label><input type="radio" name="q4" value="d"> Exactly once</label><button onclick="check(this)">Check answer</button><div class="feedback"></div></div>
+</section>
+
+<section class="card" id="hyper">
+<h2>5. Hyper Graeco-Latin squares</h2>
+<p>A Graeco-Latin square is formed by superimposing two orthogonal Latin squares, commonly using Latin and Greek symbols. Each Latin symbol occurs once per row and column; each Greek symbol also occurs once per row and column; and each Latin–Greek pair occurs exactly once.</p>
+<p>A Hyper Graeco-Latin square extends this idea by superimposing more than two mutually orthogonal Latin squares of the same order. Every square must satisfy the Latin property, and every pair of superimposed squares must be orthogonal.</p>
+<div class="callout"><b>Key distinction:</b> A Latin square controls two blocking directions. Orthogonal squares provide balanced combinations of treatment classifications. A Hyper Graeco-Latin arrangement involves a collection of mutually orthogonal Latin squares, not merely any collection of squares.</div>
+<h3>When is this useful?</h3>
+<p>It is useful when an experiment needs to arrange several treatment classifications while maintaining balanced pairwise combinations, subject to the existence and feasibility of the required mutually orthogonal squares.</p>
+<p class="small">The number of mutually orthogonal Latin squares that can be constructed depends on the order; such a collection does not exist for every requested combination of order and size.</p>
+</section>
+
+<section class="card" id="comparison">
+<h2>6. Multiple comparisons and multiple range tests</h2>
+<p>After ANOVA indicates that treatment means are not all equal, researchers may wish to identify which means differ. Conducting many unadjusted pairwise tests can inflate the overall probability of a Type I error.</p>
+<h3>6.1 Multiple comparisons</h3>
+<p>Multiple-comparison procedures compare selected treatment means while controlling an error rate under a stated method. The method should match the research question and analysis assumptions.</p>
+<ul><li><b>Fisher's least significant difference (LSD):</b> uses a pooled error estimate for pairwise comparisons; interpretation should account for whether the overall ANOVA test is significant and the intended family of comparisons.</li><li><b>Tukey's honestly significant difference (HSD):</b> designed for all pairwise comparisons and controls the family-wise error rate under its assumptions.</li><li><b>Bonferroni method:</b> adjusts the significance level by the number of comparisons, offering a simple conservative approach.</li></ul>
+<h3>6.2 Duncan's multiple range test</h3>
+<p>Duncan's multiple range test orders sample means and compares ranges of ordered means using studentized-range-based critical values. It is often more liberal than procedures designed for stronger family-wise error control; therefore, its use should be justified and reported transparently.</p>
+<h3>6.3 Small illustration</h3>
+<p>Suppose the sample means for four treatments, in ascending order, are 12, 14, 17 and 21. A multiple-range procedure examines differences between ordered means and uses a critical range that depends on the number of ordered means spanned and the error estimate.</p>
+<div class="callout">Do not conclude that every pair differs just because the largest and smallest means are far apart. Use the selected procedure and its correct critical values.</div>
+<div class="quiz" data-answer="b"><b>Check your understanding 5</b><p>The overall ANOVA F-test is significant. What does this establish?</p><label><input type="radio" name="q5" value="a"> Every treatment mean differs from every other mean</label><label><input type="radio" name="q5" value="b"> At least one treatment population mean differs</label><label><input type="radio" name="q5" value="c"> The treatment with the largest sample mean is always best</label><label><input type="radio" name="q5" value="d"> All observations are identical within treatments</label><button onclick="check(this)">Check answer</button><div class="feedback"></div></div>
+</section>
+
+<section class="card" id="missing">
+<h2>7. Missing plot technique</h2>
+<p>In field experiments, a plot may be damaged or its measurement may be unavailable. A missing observation disrupts the complete layout and the usual sums-of-squares calculations. The missing plot technique estimates the missing value under the design model so that an adjusted analysis can be carried out.</p>
+<h3>7.1 Missing value in an RCBD</h3>
+<p>For one missing observation in an RCBD, where treatment i and block j intersect, the usual estimate under the additive RCBD model is:</p>
+<div class="math">x̂ = [tTᵢ + bBⱼ − G] / [(t−1)(b−1)]</div>
+<p>where t is the number of treatments, b is the number of blocks, Tᵢ is the total of the observed values for the treatment containing the missing plot, Bⱼ is the total of the observed values in the affected block, and G is the grand total of all observed values. The missing observation is excluded from these observed totals.</p>
+<div class="example"><b>Illustrative calculation:</b> Suppose t = 3 treatments, b = 4 blocks, the observed total for the affected treatment is 30, the observed total for the affected block is 18, and the grand total of all observed values is 90. Then
+<div class="math">x̂ = [3(30) + 4(18) − 90] / [(3−1)(4−1)] = 72/6 = 12.</div>
+<p>The estimated missing value is 12. The analysis must account for the estimation, including the appropriate reduction in error degrees of freedom.</p></div>
+<h3>7.2 Cautions</h3>
+<ul><li>The formula is tied to the stated RCBD model and one missing observation.</li><li>More than one missing observation requires an appropriate method; do not repeatedly apply the single-missing-value formula without justification.</li><li>Estimation introduces uncertainty. Report that a value was estimated and use the adjusted analysis procedure.</li></ul>
+<div class="quiz" data-answer="a"><b>Check your understanding 6</b><p>In the RCBD missing-plot formula, what does G represent?</p><label><input type="radio" name="q6" value="a"> Grand total of all observed values</label><label><input type="radio" name="q6" value="b"> Number of blocks</label><label><input type="radio" name="q6" value="c"> Treatment degrees of freedom</label><label><input type="radio" name="q6" value="d"> Estimated treatment mean</label><button onclick="check(this)">Check answer</button><div class="feedback"></div></div>
+</section>
+
+<section class="card" id="review">
+<h2>8. Unit I: Quick revision</h2>
+<ul><li>Design an experiment before collecting data; identify treatments, units and responses clearly.</li><li>Randomization, replication and local control are complementary principles.</li><li>CRD is suited to relatively homogeneous units; RCBD accounts for one known blocking source.</li><li>ANOVA partitions variation and tests the equality of treatment means.</li><li>A Latin square controls row and column variation, with each treatment appearing once in every row and column.</li><li>Orthogonal Latin squares produce every ordered symbol pair exactly once when superimposed.</li><li>Multiple-comparison methods investigate differences after an overall treatment test, with different error-control properties.</li><li>Missing plot estimation depends on the design and model; the adjusted analysis must reflect estimation.</li></ul>
+<h3>Reflection task</h3>
+<p>A researcher compares four crop varieties in a field with a fertility gradient from one side to the other. Explain why blocking may be useful, identify the experimental unit and treatment, and state the treatment and error degrees of freedom for an RCBD with five blocks.</p>
+<p class="small">Expected structure: describe the nuisance variation, define the plot and crop variety, then use the RCBD degrees-of-freedom expressions.</p>
+<h3>Suggested reading</h3>
+<ol><li>Montgomery, D. C. (2001). <i>Design and Analysis of Experiments</i>. John Wiley.</li><li>Das, M. N. and Giri, N. (1979). <i>Design and Analysis of Experiments</i>. Wiley Eastern.</li><li>John, P. W. M. (1971). <i>Statistical Design and Analysis of Experiments</i>. Macmillan.</li></ol>
+<div class="callout"><b>Next unit:</b> Factorial Experiments — studying several factors and their interactions together.</div>
+</section>
+</article>
+<aside><div class="card"><b>Unit I progress guide</b><p class="small">Use the section links to revisit concepts as you learn.</p><div class="progress"><span></span></div><p class="small">Suggested study time: 12 hours</p><hr style="border:0;border-top:1px solid var(--line)"><b>On this page</b><a href="#principles">1. Principles</a><a href="#designs">2. Basic designs</a><a href="#anova">3. ANOVA</a><a href="#latin">4. Latin squares</a><a href="#hyper">5. Hyper Graeco-Latin</a><a href="#comparison">6. Comparisons</a><a href="#missing">7. Missing plots</a><a href="#review">8. Revision</a><hr style="border:0;border-top:1px solid var(--line)"><p class="small"><b>Developed and academically curated by</b><br>Dr. K. Manoj<br>Assistant Professor of Statistics<br>Manonmaniam Sundaranar University</p></div></aside>
+</main>
+<footer>Design of Experiments · M.Sc. Statistics · Unit I learning resource</footer>
+<script>
+const explanations={
+q1:"Local control addresses a known source of variation by grouping comparable units or incorporating it into the design. Replication alone does not remove the achievement difference between the two classes.",
+q2:"A randomized complete block design is appropriate when benches form blocks and every bench can receive all four treatments.",
+q3:"Treatment degrees of freedom are t − 1 = 4 − 1 = 3. Error degrees of freedom are N − t = 20 − 4 = 16.",
+q4:"In a Latin square of order p, each of the p treatments occurs exactly once in every row and once in every column.",
+q5:"A significant omnibus F-test indicates that the population means are not all equal. It does not establish that every pair differs.",
+q6:"G is the grand total of the available observed values, excluding the missing observation."
+};
+function check(btn){const box=btn.closest('.quiz');const selected=box.querySelector('input:checked');const out=box.querySelector('.feedback');if(!selected){out.style.display='block';out.textContent='Please select an option first.';return;}const correct=selected.value===box.dataset.answer;out.style.display='block';out.innerHTML=(correct?'✓ Good reasoning. ':'Not quite. ')+explanations[box.querySelector('input').name];out.style.background=correct?'#eaf4ee':'#fff4e5';}
+</script>
+</body>
+</html>
