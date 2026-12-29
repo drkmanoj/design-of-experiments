@@ -1,1 +1,206 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit IV: Nested and Split-Plot Designs</title><link rel="stylesheet" href="../assets/style.css"></head><body><header class="top"><div class="nav"><a class="brand" href="../index.html"><span class="logo">▥</span><span><b>Design of Experiments</b><small>M.Sc. Statistics – Online Learning Resource</small></span></a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="links"><a href="../index.html">⌂ Home</a><a href="index.html#course-info">Course</a><div class="dropdown"><button class="dropbtn">Course Modules ﹀</button><div class="dropmenu"><a href="unit-1.html"><b>UNIT I</b> Review of Basic Designs</a><a href="unit-2.html"><b>UNIT II</b> Factorial Experiments</a><a href="unit-3.html"><b>UNIT III</b> General Block Designs</a><a href="unit-4.html"><b>UNIT IV</b> Nested and Split-Plot Designs</a><a href="unit-5.html"><b>UNIT V</b> Response Surface Methodology</a></div></div><a href="../practicals/r-practicals.html">Practicals</a><a href="../interactive/index.html">Interactive</a><a href="../examples/index.html">Assessment</a><a href="../resources/index.html">Resources</a></nav></div></header><section class="pagehero"><div class="crumb"><a href="../index.html">Home</a> / Course Modules / Unit IV</div><h1>Unit IV: Nested and Split-Plot Designs</h1><p>M.Sc. Statistics · Design of Experiments · 12 hours</p></section><main class="content"><div class="grid"><div><section class="card"><h2>Unit Overview</h2><p>This unit organises the approved M.Sc. Statistics syllabus (2026–2027) into a sequence for lectures, tutorials and independent study.</p><span class="tag">Syllabus aligned</span> <span class="tag">12 hours</span></section><section class="card"><h2>Nested designs</h2><ul><li>Nested factors and hierarchical structures</li><li>Two-stage nested designs</li><li>Expected mean squares and appropriate tests</li></ul><div class="topic"><b>Learning focus:</b> Identify the design structure, formulate the appropriate model and error term, and interpret the analysis.</div></section><section class="card"><h2>Split-plot designs</h2><ul><li>Whole-plot and subplot factors</li><li>Randomisation structure and error strata</li><li>Analysis of variance for split-plot experiments</li></ul><div class="topic"><b>Learning focus:</b> Identify the design structure, formulate the appropriate model and error term, and interpret the analysis.</div></section><section class="card"><h2>Extended split-plot arrangements</h2><ul><li>Split-plot-plot designs</li><li>Strip-split designs</li><li>Sources of variation and correct error terms</li></ul><div class="topic"><b>Learning focus:</b> Identify the design structure, formulate the appropriate model and error term, and interpret the analysis.</div></section><section class="card"><h2>Analysis of covariance</h2><ul><li>ANCOVA with one covariate</li><li>ANCOVA with two covariates</li><li>Adjusted treatment means, assumptions and interpretation</li></ul><div class="topic"><b>Learning focus:</b> Identify the design structure, formulate the appropriate model and error term, and interpret the analysis.</div></section></div><aside><section class="card"><h2>Course Modules</h2><a class="resource" href="unit-1.html">Unit 1 · Review of Basic Designs</a><a class="resource" href="unit-2.html">Unit 2 · Factorial Experiments</a><a class="resource" href="unit-3.html">Unit 3 · General Block Designs</a><a class="resource" href="unit-4.html">Unit 4 · Nested and Split-Plot Designs</a><a class="resource" href="unit-5.html">Unit 5 · Response Surface Methodology</a></section><section class="card"><h2>Study checklist</h2><ul><li>Study the topic notes.</li><li>Work through numerical examples.</li><li>Practise relevant R/Python analysis.</li><li>Complete the unit self-assessment.</li></ul></section><div class="callout">Detailed derivations, validated numerical examples and practical code will be developed topic by topic.</div></aside></div></main><footer><strong>Developed and academically curated by Dr. K. Manoj</strong><br>Assistant Professor of Statistics · Department of Statistics · School of Mathematical Sciences<br>Manonmaniam Sundaranar University, Tirunelveli, Tamil Nadu, India<small>Design of Experiments · M.Sc. Statistics · Syllabus Version 2026–2027</small></footer><script src="../assets/script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit IV | Nested, Split-Plot Designs and ANCOVA</title>
+<style>
+:root{--navy:#102a43;--teal:#087e8b;--ink:#243b53;--muted:#627d98;--paper:#f5f8fb;--line:#d9e2ec;--gold:#f0b429;--green:#167d55}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#102a43,#087e8b);color:white;padding:42px max(22px,calc((100% - 1120px)/2))}
+header .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;opacity:.8}h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;margin:.5rem 0}header p{max-width:780px;color:#e5f6f7;margin:0}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5;padding:10px max(18px,calc((100% - 1120px)/2));display:flex;gap:12px;flex-wrap:wrap}nav a{color:var(--teal);text-decoration:none;font-weight:650;font-size:.9rem}
+main{max-width:1120px;margin:28px auto;padding:0 20px}.layout{display:grid;grid-template-columns: minmax(0,1fr) 260px;gap:24px}.content{min-width:0}.side{position:sticky;top:68px;align-self:start;background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.side a{display:block;color:var(--teal);text-decoration:none;margin:7px 0;font-size:.92rem}
+section{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 20px;box-shadow:0 4px 18px #102a4308}h2{color:var(--navy);margin-top:0;font-size:1.55rem}h3{color:#12616b;margin-top:1.5rem}p{margin:.65rem 0}li{margin:.35rem 0}.tag{display:inline-block;background:#e4f5f4;color:#08656d;border-radius:20px;padding:3px 10px;font-size:.78rem;font-weight:700}.callout{border-left:4px solid var(--teal);background:#effafa;padding:14px 17px;border-radius:8px;margin:16px 0}.warning{border-left-color:var(--gold);background:#fff9e8}.formula{background:#f2f6fa;border:1px solid var(--line);padding:14px;border-radius:10px;overflow-x:auto;font-family:Georgia,serif;font-size:1.05rem;text-align:center;margin:12px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mini{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:16px}.mini h3{margin-top:0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:center}th{background:#eaf2f7;color:var(--navy)}.diagram{background:#f8fbfd;border:1px solid var(--line);border-radius:14px;padding:12px;margin:16px 0;text-align:center}.diagram svg{max-width:100%;height:auto}.quiz{background:#f7fbff;border:1px solid #c9dce8;border-radius:14px;padding:17px;margin:15px 0}.quiz button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;padding:10px 13px;border-radius:9px;margin:7px 0;color:var(--ink);cursor:pointer;font:inherit}.quiz button:hover{border-color:var(--teal);background:#effafa}.feedback{font-weight:700;margin-top:9px;min-height:25px}.correct{color:var(--green)}.incorrect{color:#a33}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:8px 0 8px 44px}.steps li:before{content:counter(step);position:absolute;left:0;top:6px;background:var(--teal);color:white;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;font-weight:700}.muted{color:var(--muted);font-size:.92rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:2px;font-size:.85rem}footer{text-align:center;color:var(--muted);padding:28px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">M.Sc. Statistics · Course 30 · Unit IV</div>
+ <h1>Nested and Split-Plot Designs</h1>
+ <p>Understand why different experimental factors may need different randomisation levels, how their error terms are formed, and how covariance adjustment can improve precision.</p>
+</header>
+<nav>
+<a href="../index.html">Course Home</a><a href="#nested">Nested designs</a><a href="#split">Split-plot</a><a href="#splitplotplot">Split-plot-plot</a><a href="#strip">Strip-split</a><a href="#ancova">ANCOVA</a><a href="#check">Knowledge check</a>
+</nav>
+<main>
+<div class="layout">
+<div class="content">
+<section id="start">
+<span class="tag">Learning roadmap</span>
+<h2>What you will learn</h2>
+<p>By the end of this unit, you should be able to distinguish nested and crossed factors, identify whole-plot and subplot experimental units, select the correct error stratum, describe strip-split arrangements, and interpret analysis of covariance with one or two covariates.</p>
+<div class="grid2">
+<div class="mini"><h3>Experimental structure</h3><p>Two-stage nested designs, split-plot, split-plot-plot and strip-split designs.</p></div>
+<div class="mini"><h3>Statistical adjustment</h3><p>ANCOVA with one covariate and ANCOVA with two covariates.</p></div>
+</div>
+<div class="callout warning"><b>Key principle:</b> The experimental unit is the smallest unit to which a treatment is independently randomised. Measurements taken from smaller subsamples do not automatically create independent replications.</div>
+</section>
+
+<section id="nested">
+<span class="tag">Topic 1</span>
+<h2>1. Nested designs</h2>
+<p>A factor <em>B</em> is nested within factor <em>A</em> when the levels of B are specific to, and occur within, individual levels of A. The levels of B under one A level are not the same experimental entities as the levels of B under another A level.</p>
+<h3>Real-life example: sampling students within colleges</h3>
+<p>Suppose a study compares teaching methods across colleges and samples several classes within each college. Class 1 in College A is not the same class as Class 1 in College B. Thus, classes are nested within colleges.</p>
+<div class="diagram">
+<svg viewBox="0 0 720 250" role="img" aria-label="Classes nested within colleges">
+<rect x="20" y="20" width="205" height="210" rx="14" fill="#e4f5f4" stroke="#087e8b" stroke-width="2"/><rect x="257" y="20" width="205" height="210" rx="14" fill="#eaf2f7" stroke="#39739d" stroke-width="2"/><rect x="494" y="20" width="205" height="210" rx="14" fill="#fff4d8" stroke="#c28a13" stroke-width="2"/>
+<g font-family="Arial" text-anchor="middle" fill="#102a43"><text x="122" y="48" font-size="17" font-weight="bold">College A</text><text x="359" y="48" font-size="17" font-weight="bold">College B</text><text x="596" y="48" font-size="17" font-weight="bold">College C</text></g>
+<g fill="white" stroke="#087e8b"><rect x="48" y="75" width="150" height="34" rx="7"/><rect x="48" y="126" width="150" height="34" rx="7"/><rect x="48" y="177" width="150" height="34" rx="7"/></g>
+<g fill="white" stroke="#39739d"><rect x="285" y="75" width="150" height="34" rx="7"/><rect x="285" y="126" width="150" height="34" rx="7"/><rect x="285" y="177" width="150" height="34" rx="7"/></g>
+<g fill="white" stroke="#c28a13"><rect x="522" y="75" width="150" height="34" rx="7"/><rect x="522" y="126" width="150" height="34" rx="7"/><rect x="522" y="177" width="150" height="34" rx="7"/></g>
+<g font-family="Arial" text-anchor="middle" font-size="14" fill="#243b53"><text x="123" y="97">Class A1</text><text x="123" y="148">Class A2</text><text x="123" y="199">Class A3</text><text x="360" y="97">Class B1</text><text x="360" y="148">Class B2</text><text x="360" y="199">Class B3</text><text x="597" y="97">Class C1</text><text x="597" y="148">Class C2</text><text x="597" y="199">Class C3</text></g>
+</svg><p class="muted">Each college contains its own classes; class labels are local to the college.</p>
+</div>
+<h3>Two-stage nested model</h3>
+<p>For a balanced design with factor A having <em>a</em> levels and factor B having <em>b</em> levels nested within each A level, with <em>n</em> observations per B level:</p>
+<div class="formula">Y<sub>ijk</sub> = μ + α<sub>i</sub> + β<sub>j(i)</sub> + ε<sub>k(ij)</sub></div>
+<ul><li>μ: overall mean;</li><li>α<sub>i</sub>: effect of the i-th A level;</li><li>β<sub>j(i)</sub>: effect of the j-th B level nested in A level i;</li><li>ε<sub>k(ij)</sub>: observation-level random error.</li></ul>
+<p>In a random-effects formulation, α<sub>i</sub>, β<sub>j(i)</sub> and ε are independent, mean-zero components with variances σ²<sub>A</sub>, σ²<sub>B(A)</sub> and σ² respectively.</p>
+<h3>ANOVA structure for the balanced two-stage model</h3>
+<div class="tablewrap"><table><tr><th>Source</th><th>Degrees of freedom</th><th>Typical F-test</th></tr><tr><td>A</td><td>a − 1</td><td>MS<sub>A</sub> / MS<sub>B(A)</sub></td></tr><tr><td>B(A)</td><td>a(b − 1)</td><td>MS<sub>B(A)</sub> / MS<sub>Error</sub></td></tr><tr><td>Error</td><td>ab(n − 1)</td><td>—</td></tr><tr><td>Total</td><td>abn − 1</td><td>—</td></tr></table></div>
+<div class="callout"><b>Why not use the same denominator for every factor?</b> A is compared across independently sampled A-level units; B(A) varies within A. Their randomisation and variation occur at different levels, so their appropriate error strata differ.</div>
+<h3>Nested versus crossed factors</h3>
+<div class="grid2"><div class="mini"><b>Nested:</b><p>Different technicians are assigned to different laboratories; technician identities are unique to each laboratory.</p></div><div class="mini"><b>Crossed:</b><p>The same treatments are applied in every laboratory; each treatment occurs with every laboratory.</p></div></div>
+</section>
+
+<section id="split">
+<span class="tag">Topic 2</span>
+<h2>2. Split-plot designs</h2>
+<p>A split-plot design is useful when one factor is difficult or expensive to change, while another factor can be changed more easily. The difficult-to-change factor is randomised to larger <b>whole plots</b>; the easier factor is randomised within each whole plot to <b>subplots</b>.</p>
+<h3>Example: irrigation and fertiliser</h3>
+<p>In an agricultural experiment, irrigation levels may require large field sections, while fertiliser treatments can be assigned to smaller plots within each irrigation section.</p>
+<div class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="Split plot layout with irrigation whole plots and fertiliser subplots">
+<rect x="22" y="30" width="320" height="230" rx="12" fill="#e4f5f4" stroke="#087e8b" stroke-width="3"/><rect x="378" y="30" width="320" height="230" rx="12" fill="#eaf2f7" stroke="#39739d" stroke-width="3"/>
+<g stroke="#fff" stroke-width="4"><path d="M182 30V260 M22 145H342 M538 30V260 M378 145H698"/></g>
+<g font-family="Arial" fill="#102a43" text-anchor="middle"><text x="182" y="20" font-size="17" font-weight="bold">Whole plot: Irrigation I₁</text><text x="538" y="20" font-size="17" font-weight="bold">Whole plot: Irrigation I₂</text>
+<text x="102" y="95" font-size="16">F₁</text><text x="262" y="95" font-size="16">F₂</text><text x="102" y="205" font-size="16">F₂</text><text x="262" y="205" font-size="16">F₁</text><text x="458" y="95" font-size="16">F₂</text><text x="618" y="95" font-size="16">F₁</text><text x="458" y="205" font-size="16">F₁</text><text x="618" y="205" font-size="16">F₂</text></g>
+</svg><p class="muted">Conceptual layout: each whole plot receives one irrigation level; fertiliser levels are randomised among its subplots.</p>
+</div>
+<h3>Model and error terms</h3>
+<p>For a randomised complete block split-plot with blocks i, whole-plot factor A (j), and subplot factor B (k), a common model is:</p>
+<div class="formula">Y<sub>ijk</sub> = μ + ρ<sub>i</sub> + α<sub>j</sub> + (ρα)<sub>ij</sub> + β<sub>k</sub> + (αβ)<sub>jk</sub> + ε<sub>ijk</sub></div>
+<p>Here (ρα)<sub>ij</sub> is the whole-plot error term, while ε<sub>ijk</sub> is the subplot-level error. The block-by-A component is the appropriate denominator for testing A; the subplot error is used for B and A×B in the standard balanced model.</p>
+<div class="tablewrap"><table><tr><th>Source</th><th>Role</th><th>Denominator for F-test</th></tr><tr><td>Blocks</td><td>Blocking factor</td><td>Depends on model / design</td></tr><tr><td>A</td><td>Whole-plot factor</td><td>Whole-plot error</td></tr><tr><td>Whole-plot error</td><td>Block × A variation</td><td>—</td></tr><tr><td>B</td><td>Subplot factor</td><td>Subplot error</td></tr><tr><td>A × B</td><td>Interaction</td><td>Subplot error</td></tr><tr><td>Subplot error</td><td>Within-whole-plot residual</td><td>—</td></tr></table></div>
+<div class="callout warning"><b>Common examination error:</b> Testing the whole-plot factor A against the subplot residual generally understates its uncertainty. Always identify the randomisation level first.</div>
+<h3>How to analyse</h3>
+<ol class="steps"><li>Identify blocks, whole plots and subplots from the randomisation plan.</li><li>Write the model with separate whole-plot and subplot error components.</li><li>Construct the ANOVA table with the correct degrees of freedom and strata.</li><li>Test A using the whole-plot error; test B and A×B using the subplot error, where appropriate.</li><li>Interpret main effects in light of interaction and the experimental context.</li></ol>
+</section>
+
+<section id="splitplotplot">
+<span class="tag">Topic 3</span>
+<h2>3. Split-plot-plot designs</h2>
+<p>A split-plot-plot design has three randomisation levels: whole plots, subplots and sub-subplots. It is appropriate when three factors differ in the practical difficulty of applying or changing their levels.</p>
+<h3>Example: crop field experiment</h3>
+<ul><li><b>Factor A – Irrigation:</b> assigned to large whole plots.</li><li><b>Factor B – Fertiliser:</b> assigned to subplots within each whole plot.</li><li><b>Factor C – Variety:</b> assigned to smaller sub-subplots within each subplot.</li></ul>
+<div class="diagram">
+<svg viewBox="0 0 720 310" role="img" aria-label="Three-stage split plot plot layout">
+<rect x="24" y="30" width="672" height="250" rx="14" fill="#e4f5f4" stroke="#087e8b" stroke-width="3"/>
+<rect x="36" y="44" width="318" height="222" fill="#eaf2f7" stroke="#39739d" stroke-width="2"/><rect x="366" y="44" width="318" height="222" fill="#fff4d8" stroke="#c28a13" stroke-width="2"/>
+<g stroke="#39739d" stroke-width="2"><path d="M195 44V266 M36 155H354"/></g><g stroke="#c28a13" stroke-width="2"><path d="M525 44V266 M366 155H684"/></g>
+<g stroke="#087e8b" stroke-width="2"><path d="M115 44V155 M275 44V155 M115 155V266 M275 155V266 M445 44V155 M605 44V155 M445 155V266 M605 155V266"/></g>
+<g font-family="Arial" text-anchor="middle" fill="#102a43"><text x="195" y="22" font-size="17" font-weight="bold">Whole plot A₁</text><text x="525" y="22" font-size="17" font-weight="bold">Whole plot A₂</text><text x="195" y="295" font-size="14">B subplots, each divided for C</text><text x="525" y="295" font-size="14">B subplots, each divided for C</text></g>
+</svg><p class="muted">Schematic only. The actual allocation must follow the prescribed randomisation at each level.</p>
+</div>
+<h3>Conceptual model</h3>
+<div class="formula">Y = μ + block + A + whole-plot error + B + A×B + subplot error + C + A×C + B×C + A×B×C + sub-subplot error</div>
+<p>The model contains three distinct error strata. Factor A is tested against whole-plot error; B and A×B are associated with the subplot stratum; C and interactions involving C are associated with the sub-subplot stratum in the usual balanced arrangement. Exact degrees of freedom depend on the blocking and replication structure.</p>
+<div class="callout"><b>Remember the hierarchy:</b> whole plot → subplot → sub-subplot. The smaller the randomised unit, the lower its position in the hierarchy; it does not follow that all observations are independent replicates of A.</div>
+</section>
+
+<section id="strip">
+<span class="tag">Topic 4</span>
+<h2>4. Strip-split designs</h2>
+<p>In a strip-plot (also called strip-block) arrangement, two factors are applied in perpendicular strips. Their intersections form experimental units for the interaction. A third factor may then be randomised within each intersection, producing a strip-split design.</p>
+<h3>Example: tillage and irrigation strips, with seed variety subplots</h3>
+<p>Tillage treatments are applied in long horizontal strips and irrigation treatments in vertical strips. Each crossing is divided into smaller units for seed varieties.</p>
+<div class="diagram">
+<svg viewBox="0 0 720 285" role="img" aria-label="Strip split design with horizontal and vertical strips">
+<rect x="80" y="35" width="560" height="210" fill="#fff" stroke="#243b53" stroke-width="2"/>
+<rect x="80" y="35" width="560" height="70" fill="#d9f0ee"/><rect x="80" y="105" width="560" height="70" fill="#e8f0f8"/><rect x="80" y="175" width="560" height="70" fill="#fff2d5"/>
+<g stroke="#39739d" stroke-width="3"><path d="M266 35V245 M453 35V245"/></g>
+<g stroke="#fff" stroke-width="3"><path d="M173 35V245 M360 35V245 M546 35V245"/></g>
+<g font-family="Arial" text-anchor="middle" fill="#102a43"><text x="360" y="20" font-size="16" font-weight="bold">Irrigation strips (vertical)</text><text x="360" y="275" font-size="16" font-weight="bold">Tillage strips (horizontal) × variety subplots</text>
+<text x="173" y="75">T₁</text><text x="360" y="75">T₂</text><text x="546" y="75">T₃</text><text x="70" y="75" text-anchor="end">I₁</text><text x="70" y="145" text-anchor="end">I₂</text><text x="70" y="215" text-anchor="end">I₃</text></g>
+</svg><p class="muted">The grid is schematic; the small units within intersections represent the third-factor split.</p>
+</div>
+<h3>Analysis idea</h3>
+<p>Strip-split designs require separate error strata reflecting the independent randomisation of each strip factor and the third factor within strip intersections. In a replicated strip-split design, one typically distinguishes:</p>
+<ul><li>replication × factor A variation for the A strip;</li><li>replication × factor B variation for the B strip;</li><li>the A×B intersection stratum and its replication variation;</li><li>the within-intersection error for the third factor and interactions involving it.</li></ul>
+<div class="callout warning">The precise ANOVA table and denominator mean squares depend on the exact strip-split randomisation and replication scheme. Do not memorise a single table without first drawing the layout and identifying each experimental unit.</div>
+</section>
+
+<section id="ancova">
+<span class="tag">Topic 5</span>
+<h2>5. Analysis of covariance (ANCOVA)</h2>
+<p>Analysis of covariance combines regression and analysis of variance. It compares treatment means after statistically adjusting for one or more quantitative covariates that are related to the response.</p>
+<h3>Why use a covariate?</h3>
+<p>Suppose an experiment compares teaching methods using final examination scores. Students may have different baseline test scores before the intervention. Baseline score is a covariate: it can explain some variation in final score, improving precision when the model assumptions are reasonable.</p>
+<div class="grid2"><div class="mini"><h3>ANOVA</h3><p>Compares treatment means using the response variation and the design's error term.</p></div><div class="mini"><h3>ANCOVA</h3><p>Compares adjusted treatment means after accounting for the linear association with covariate(s).</p></div></div>
+<h3>5.1 ANCOVA with one covariate</h3>
+<p>For t treatments and a quantitative covariate X, a common fixed-effects model is:</p>
+<div class="formula">Y<sub>ij</sub> = μ + τ<sub>i</sub> + β(X<sub>ij</sub> − X̄..) + ε<sub>ij</sub></div>
+<p>Here τ<sub>i</sub> is the treatment effect and β is the common regression slope, assuming homogeneous regression slopes across treatments.</p>
+<h3>Adjusted treatment means</h3>
+<div class="formula">Ȳ<sub>i,adj</sub> = Ȳ<sub>i.</sub> − b(X̄<sub>i.</sub> − X̄<sub>..</sub>)</div>
+<p>where b is the estimated common within-treatment regression coefficient. This adjusts each observed treatment mean to the grand covariate mean.</p>
+<h3>Worked illustration</h3>
+<p>Two teaching methods have the following summary values. Assume the fitted common slope is b = 0.60 and the grand mean baseline score is X̄.. = 50.</p>
+<div class="tablewrap"><table><tr><th>Method</th><th>Mean final score Ȳ</th><th>Mean baseline X̄</th><th>Adjusted mean</th></tr><tr><td>A</td><td>72</td><td>45</td><td>72 − 0.60(45 − 50) = 75</td></tr><tr><td>B</td><td>76</td><td>55</td><td>76 − 0.60(55 − 50) = 73</td></tr></table></div>
+<p>Although Method B has the higher unadjusted mean (76 versus 72), Method A has the higher adjusted mean in this illustration. The adjustment accounts for the baseline-score difference; it does not by itself establish statistical significance.</p>
+<h3>ANCOVA with two covariates</h3>
+<p>When two relevant quantitative covariates are available, for example baseline score and attendance, the model can be written as:</p>
+<div class="formula">Y<sub>ij</sub> = μ + τ<sub>i</sub> + β<sub>1</sub>(X<sub>1ij</sub> − X̄<sub>1..</sub>) + β<sub>2</sub>(X<sub>2ij</sub> − X̄<sub>2..</sub>) + ε<sub>ij</sub></div>
+<p>Both covariates are included simultaneously. Each coefficient represents the partial linear association with Y while holding the other covariate constant.</p>
+<h3>Typical ANCOVA workflow</h3>
+<ol class="steps"><li>Specify the treatment factor, response and covariate(s) before analysing the data.</li><li>Check whether the covariates were measured before treatment and are scientifically appropriate.</li><li>Assess the linear relationship between each covariate and the response.</li><li>Check homogeneity of regression slopes by examining treatment × covariate interaction(s).</li><li>Fit the ANCOVA model and examine residual assumptions, influential observations and design structure.</li><li>Report adjusted means, uncertainty intervals, treatment tests and the covariate effects.</li></ol>
+<div class="callout warning"><b>Important assumptions and cautions</b><ul><li>Linear relationship between response and covariate(s), within the modelled range.</li><li>Homogeneity of regression slopes when a common-slope ANCOVA is used.</li><li>Independent errors as determined by the experimental design, with appropriate variance assumptions.</li><li>Covariates should not be post-treatment variables that are themselves affected by the treatment when the goal is a total treatment-effect comparison.</li><li>Adjustment cannot repair confounding caused by a poor randomisation or an incorrectly specified design.</li></ul></div>
+<h3>ANOVA and ANCOVA: a quick comparison</h3>
+<div class="tablewrap"><table><tr><th>Feature</th><th>ANOVA</th><th>ANCOVA</th></tr><tr><td>Primary purpose</td><td>Compare group means</td><td>Compare adjusted group means</td></tr><tr><td>Quantitative covariate</td><td>Not included in basic model</td><td>One or more included</td></tr><tr><td>Interpretation</td><td>Differences in observed means</td><td>Differences at common covariate value(s)</td></tr><tr><td>Extra consideration</td><td>Design-specific error term</td><td>Regression form and slope assumptions</td></tr></table></div>
+</section>
+
+<section id="check">
+<span class="tag">Interactive practice</span>
+<h2>6. Check your understanding</h2>
+<p>Choose an answer to receive immediate feedback. Try to explain why the other options are not appropriate.</p>
+<div class="quiz" data-answer="b"><b>Q1. Classes that are unique to each college represent which factor structure?</b><button data-choice="a">A. Crossed factors</button><button data-choice="b">B. Nested factors</button><button data-choice="c">C. Repeated measurements only</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="c"><b>Q2. In a split-plot experiment, which factor is usually assigned to whole plots?</b><button data-choice="a">A. The factor easiest to change</button><button data-choice="b">B. The response variable</button><button data-choice="c">C. The factor difficult or costly to change</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="a"><b>Q3. In a standard balanced split-plot design, the whole-plot factor is tested against:</b><button data-choice="a">A. Whole-plot error</button><button data-choice="b">B. Subplot error in every case</button><button data-choice="c">C. Total sum of squares</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="b"><b>Q4. A split-plot-plot design has how many treatment randomisation levels?</b><button data-choice="a">A. One</button><button data-choice="b">B. Three</button><button data-choice="c">C. Five</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="c"><b>Q5. In a strip-split arrangement, the first two factors are typically assigned to:</b><button data-choice="a">A. Nested students</button><button data-choice="b">B. Identical small plots only</button><button data-choice="c">C. Perpendicular strips</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="a"><b>Q6. ANCOVA adjusts treatment comparisons using:</b><button data-choice="a">A. One or more quantitative covariates</button><button data-choice="b">B. Only categorical response variables</button><button data-choice="c">C. The total sample size alone</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="b"><b>Q7. A common-slope ANCOVA model generally requires checking:</b><button data-choice="a">A. That all treatment means are equal</button><button data-choice="b">B. Homogeneity of regression slopes</button><button data-choice="c">C. That covariates have zero variance</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="c"><b>Q8. The adjusted mean formula moves treatment means to:</b><button data-choice="a">A. The smallest treatment sample size</button><button data-choice="b">B. The largest observed response</button><button data-choice="c">C. A common covariate reference value, often the grand mean</button><div class="feedback"></div></div>
+</section>
+
+<section id="summary">
+<h2>7. Unit IV – Revision summary</h2>
+<ul><li><b>Nested design:</b> levels of one factor occur within levels of another factor; use notation such as B(A).</li><li><b>Split-plot:</b> two randomisation levels; whole-plot and subplot factors have different error strata.</li><li><b>Split-plot-plot:</b> three nested randomisation levels and three corresponding error strata.</li><li><b>Strip-split:</b> two factors are assigned to perpendicular strips; a third factor is assigned within strip intersections.</li><li><b>ANCOVA:</b> compares treatment means adjusted for quantitative covariate(s), subject to model assumptions.</li></ul>
+<h3>Reflection challenge</h3>
+<p>A field experiment studies irrigation, fertiliser and crop variety. Irrigation is hard to change, fertiliser is moderately difficult, and variety is easy to assign. Propose a randomisation hierarchy, identify the experimental unit at each level, and state why a single residual mean square should not automatically be used for all three factors.</p>
+<p class="muted">Suggested response: irrigation → whole plot; fertiliser → subplot; variety → sub-subplot. Explain the distinct error strata using the actual randomisation structure.</p>
+</section>
+</div>
+<aside class="side">
+<b>Unit IV contents</b>
+<a href="#nested">1. Nested designs</a><a href="#split">2. Split-plot designs</a><a href="#splitplotplot">3. Split-plot-plot designs</a><a href="#strip">4. Strip-split designs</a><a href="#ancova">5. ANCOVA</a><a href="#check">6. Interactive practice</a><a href="#summary">7. Revision summary</a>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<b>Study tip</b><p class="muted">For every design, draw the layout first. Mark the level at which each factor is randomised before writing the ANOVA model.</p>
+</aside>
+</div>
+</main>
+<footer>Design of Experiments · M.Sc. Statistics · Developed and academically curated by Dr. K. Manoj</footer>
+<script>
+document.querySelectorAll('.quiz').forEach(q=>{
+ const answer=q.dataset.answer;
+ q.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+  const f=q.querySelector('.feedback');
+  if(btn.dataset.choice===answer){f.textContent='Correct. Well done!';f.className='feedback correct';}
+  else{f.textContent='Not quite. Review the explanation in this section and try again.';f.className='feedback incorrect';}
+ }));
+});
+</script>
+</body></html>
