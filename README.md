@@ -12,4 +12,4 @@ Open `index.html` in a browser. The site uses local CSS, JavaScript and an image
 4. The expected site address is `https://drkmanoj.github.io/design-of-experiments/`.
 
 ## Current scope
-The homepage, responsive navigation, unit landing pages and section placeholders are included. Detailed notes, worked solutions, R/Python practicals and interactive demonstrations are not yet populated; those will be authored unit-by-unit from the approved syllabus.
+The homepage includes a responsive Course Modules dropdown linking to Units I–V. Unit pages and learning sections are being developed progressively from the approved 2026–2027 syllabus.
