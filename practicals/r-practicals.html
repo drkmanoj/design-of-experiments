@@ -1,1 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R Practicals | Design of Experiments</title><link rel="stylesheet" href="../assets/style.css"></head><body><header class="top"><div class="nav"><a class="brand" href="../index.html"><span class="logo">▥</span><span><b>Design of Experiments</b><small>M.Sc. Statistics – Online Learning Resource</small></span></a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="links"><a href="../index.html">⌂ Home</a><a href="index.html#course-info">Course</a><div class="dropdown"><button class="dropbtn">Course Modules ﹀</button><div class="dropmenu"><a href="../units/unit-1.html"><b>UNIT I</b> Review of Basic Designs</a><a href="../units/unit-2.html"><b>UNIT II</b> Factorial Experiments</a><a href="../units/unit-3.html"><b>UNIT III</b> General Block Designs</a><a href="../units/unit-4.html"><b>UNIT IV</b> Nested and Split-Plot Designs</a><a href="../units/unit-5.html"><b>UNIT V</b> Response Surface Methodology</a></div></div><a href="r-practicals.html">Practicals</a><a href="../interactive/index.html">Interactive</a><a href="../examples/index.html">Assessment</a><a href="../resources/index.html">Resources</a></nav></div></header><section class="pagehero"><div class="crumb"><a href="../index.html">Home</a> / R Practicals</div><h1>R Practicals</h1><p>Statistical computing for experimental design</p></section><main class="content"><section class="card"><h2>Practical learning pathway</h2><p>R exercises will follow the five units: basic designs and ANOVA; factorial experiments; block designs; nested and split-plot designs; and response surface methodology. Each practical will include objectives, data, reproducible code, output and interpretation.</p></section></main><footer><strong>Developed and academically curated by Dr. K. Manoj</strong><br>Assistant Professor of Statistics · Department of Statistics · School of Mathematical Sciences<br>Manonmaniam Sundaranar University, Tirunelveli, Tamil Nadu, India<small>Design of Experiments · M.Sc. Statistics · Syllabus Version 2026–2027</small></footer><script src="../assets/script.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R Practicals | Design of Experiments</title><link rel="stylesheet" href="../assets/style.css"><style>
+.content .card h2{margin-top:1.2rem}.content .card h2:first-child{margin-top:0}
+.callout{background:#eef7f7;border-left:4px solid #287f83;padding:13px 16px;border-radius:8px;margin:16px 0}
+.note{background:#fff8e8;border-left:4px solid #d69e2e;padding:13px 16px;border-radius:8px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.tile{border:1px solid #d9e2ec;border-radius:12px;padding:16px;background:#fff}.tile h3{margin-top:0;color:#173b59}
+table.data{width:100%;border-collapse:collapse;margin:14px 0}table.data th,table.data td{border:1px solid #d9e2ec;padding:9px;text-align:left}table.data th{background:#eaf1f3;color:#142d4e}
+pre{overflow:auto;background:#102a43;color:#e8f2f8;padding:16px;border-radius:10px;font-size:.9rem;line-height:1.5}code{font-family:Consolas,monospace}
+.quizbox{border:1px solid #d9e2ec;border-radius:12px;padding:16px;margin:14px 0;background:#f9fbfd}.quizbox button,.action{display:inline-block;border:0;border-radius:7px;background:#287f83;color:white;padding:9px 13px;margin:5px 5px 5px 0;cursor:pointer}.quizbox button.option{display:block;width:100%;text-align:left;background:white;color:#173b59;border:1px solid #cbd5df}.feedback{font-weight:600;min-height:24px;margin-top:8px}
+.pill{display:inline-block;background:#eaf1f3;color:#173b59;border-radius:20px;padding:4px 10px;margin:3px;font-size:.85rem}
+</style></head><body><header class="top"><div class="nav">
+<a class="brand" href="../index.html"><span class="logo">▥</span><span><b>Design of Experiments</b><small>M.Sc. Statistics – Online Learning Resource</small></span></a>
+<button class="toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="links"><a href="../index.html">⌂ Home</a><a href="../index.html#course-info">Course</a>
+<div class="dropdown"><button class="dropbtn">Course Modules ﹀</button><div class="dropmenu">
+<a href="../units/unit-1.html"><b>UNIT I</b> Review of Basic Designs</a><a href="../units/unit-2.html"><b>UNIT II</b> Factorial Experiments</a><a href="../units/unit-3.html"><b>UNIT III</b> General Block Designs</a><a href="../units/unit-4.html"><b>UNIT IV</b> Nested and Split-Plot Designs</a><a href="../units/unit-5.html"><b>UNIT V</b> Response Surface Methodology</a></div></div>
+<a href="../practicals/r-practicals.html">R Practicals</a><a href="../practicals/python-practicals.html">Python</a><a href="../interactive/index.html">Interactive</a><a href="../examples/index.html">Assessment</a><a href="../resources/index.html">Resources</a></nav></div></header><section class="pagehero"><div class="crumb"><a href="../index.html">Home</a> / R Practicals</div><h1>R Practicals</h1><p>Reproducible statistical computing exercises aligned with Units I–V</p></section><main class="content">
+<section class="card"><h2>R practicals – learning pathway</h2><p>These practicals use base R so that students can reproduce the core analyses without installing many additional packages. Use a current R installation or RStudio. Randomise the run order in real experiments; the fixed teaching datasets below are for learning calculations.</p>
+<h2>Practical 1 – CRD and one-way ANOVA</h2><p><b>Objective:</b> fit a one-way ANOVA model and inspect its assumptions.</p>
+<pre><code># Treatment response data
+dat <- data.frame(
+  treatment = factor(rep(c("A","B","C"), each = 3)),
+  response  = c(8, 9, 7, 12, 11, 13, 10, 9, 11)
+)
+fit <- aov(response ~ treatment, data = dat)
+summary(fit)
+TukeyHSD(fit)
+par(mfrow = c(2, 2))
+plot(fit)</code></pre>
+<p><b>Interpretation task:</b> identify the treatment F statistic, p-value, and any pairwise differences. Check residual plots before relying on the model.</p>
+<h2>Practical 2 – 2² factorial experiment</h2><pre><code>fac <- expand.grid(A = c(-1, 1), B = c(-1, 1))
+fac$y <- c(20, 28, 24, 36) # illustrative treatment means
+fac$AB <- fac$A * fac$B
+with(fac, c(
+  A  = mean(y[A == 1]) - mean(y[A == -1]),
+  B  = mean(y[B == 1]) - mean(y[B == -1]),
+  AB = sum(A * B * y) / 2
+))
+# A full inferential analysis requires replicated observations
+# or a justified estimate of experimental error.</code></pre>
+<h2>Practical 3 – BIBD parameter verification</h2><pre><code>v <- 7; b <- 7; r <- 3; k <- 3; lambda <- 1
+stopifnot(b * k == v * r)
+stopifnot(lambda * (v - 1) == r * (k - 1))
+cat("BIBD parameter identities verified\n")</code></pre>
+<h2>Practical 4 – Split-plot model structure</h2><pre><code># Example structure: blocks, whole-plot factor A,
+# subplot factor B, with replicated subplot observations.
+# aov Error() specifies the whole-plot error stratum.
+dat <- expand.grid(
+  block = factor(1:4),
+  A = factor(c("A1", "A2")),
+  B = factor(c("B1", "B2", "B3"))
+)
+set.seed(123)
+dat$y <- 20 + as.numeric(dat$A)*2 +
+  as.numeric(dat$B) + rnorm(nrow(dat))
+fit.sp <- aov(y ~ A*B + Error(block/A), data = dat)
+summary(fit.sp)</code></pre>
+<div class="note">This is a teaching skeleton for the error structure. For a real split-plot analysis, verify the randomisation, replication and model specification; do not copy an arbitrary generated dataset as a study design.</div>
+<h2>Practical 5 – Second-order RSM model</h2><pre><code># Fit a quadratic response model to an illustrative dataset
+rsm.dat <- expand.grid(x1 = c(-1, 0, 1), x2 = c(-1, 0, 1))
+rsm.dat$y <- with(rsm.dat,
+  100 + 3*x1 + 2*x2 - 1.5*x1*x2 - 4*x1^2 - 2*x2^2)
+fit.rsm <- lm(y ~ x1 + x2 + I(x1^2) + I(x2^2) + x1:x2,
+              data = rsm.dat)
+summary(fit.rsm)
+anova(fit.rsm)</code></pre>
+<h2>Student submission checklist</h2><ul><li>State objective and design.</li><li>Provide data structure and reproducible R code.</li><li>Include output and a concise statistical interpretation.</li><li>Discuss model assumptions and limitations.</li></ul></section></main><footer><strong>Developed and academically curated by Dr. K. Manoj</strong><br>Assistant Professor of Statistics · Department of Statistics · School of Mathematical Sciences<br>Manonmaniam Sundaranar University, Tirunelveli, Tamil Nadu, India<small>Design of Experiments · M.Sc. Statistics · Syllabus Version 2026–2027</small></footer><script src="../assets/script.js"></script></body></html>

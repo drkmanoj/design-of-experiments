@@ -1,1 +1,76 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Practicals | Design of Experiments</title><link rel="stylesheet" href="../assets/style.css"></head><body><header class="top"><div class="nav"><a class="brand" href="../index.html"><span class="logo">▥</span><span><b>Design of Experiments</b><small>M.Sc. Statistics – Online Learning Resource</small></span></a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="links"><a href="../index.html">⌂ Home</a><a href="index.html#course-info">Course</a><div class="dropdown"><button class="dropbtn">Course Modules ﹀</button><div class="dropmenu"><a href="../units/unit-1.html"><b>UNIT I</b> Review of Basic Designs</a><a href="../units/unit-2.html"><b>UNIT II</b> Factorial Experiments</a><a href="../units/unit-3.html"><b>UNIT III</b> General Block Designs</a><a href="../units/unit-4.html"><b>UNIT IV</b> Nested and Split-Plot Designs</a><a href="../units/unit-5.html"><b>UNIT V</b> Response Surface Methodology</a></div></div><a href="r-practicals.html">Practicals</a><a href="../interactive/index.html">Interactive</a><a href="../examples/index.html">Assessment</a><a href="../resources/index.html">Resources</a></nav></div></header><section class="pagehero"><div class="crumb"><a href="../index.html">Home</a> / Python Practicals</div><h1>Python Practicals</h1><p>Python-based data analysis and visualisation</p></section><main class="content"><section class="card"><h2>Practical learning pathway</h2><p>Python exercises will cover experimental layouts, factorial data, block structures, split-plot data and response surface modelling. Each activity will identify the packages used and explain the output.</p></section></main><footer><strong>Developed and academically curated by Dr. K. Manoj</strong><br>Assistant Professor of Statistics · Department of Statistics · School of Mathematical Sciences<br>Manonmaniam Sundaranar University, Tirunelveli, Tamil Nadu, India<small>Design of Experiments · M.Sc. Statistics · Syllabus Version 2026–2027</small></footer><script src="../assets/script.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Practicals | Design of Experiments</title><link rel="stylesheet" href="../assets/style.css"><style>
+.content .card h2{margin-top:1.2rem}.content .card h2:first-child{margin-top:0}
+.callout{background:#eef7f7;border-left:4px solid #287f83;padding:13px 16px;border-radius:8px;margin:16px 0}
+.note{background:#fff8e8;border-left:4px solid #d69e2e;padding:13px 16px;border-radius:8px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.tile{border:1px solid #d9e2ec;border-radius:12px;padding:16px;background:#fff}.tile h3{margin-top:0;color:#173b59}
+table.data{width:100%;border-collapse:collapse;margin:14px 0}table.data th,table.data td{border:1px solid #d9e2ec;padding:9px;text-align:left}table.data th{background:#eaf1f3;color:#142d4e}
+pre{overflow:auto;background:#102a43;color:#e8f2f8;padding:16px;border-radius:10px;font-size:.9rem;line-height:1.5}code{font-family:Consolas,monospace}
+.quizbox{border:1px solid #d9e2ec;border-radius:12px;padding:16px;margin:14px 0;background:#f9fbfd}.quizbox button,.action{display:inline-block;border:0;border-radius:7px;background:#287f83;color:white;padding:9px 13px;margin:5px 5px 5px 0;cursor:pointer}.quizbox button.option{display:block;width:100%;text-align:left;background:white;color:#173b59;border:1px solid #cbd5df}.feedback{font-weight:600;min-height:24px;margin-top:8px}
+.pill{display:inline-block;background:#eaf1f3;color:#173b59;border-radius:20px;padding:4px 10px;margin:3px;font-size:.85rem}
+</style></head><body><header class="top"><div class="nav">
+<a class="brand" href="../index.html"><span class="logo">▥</span><span><b>Design of Experiments</b><small>M.Sc. Statistics – Online Learning Resource</small></span></a>
+<button class="toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="links"><a href="../index.html">⌂ Home</a><a href="../index.html#course-info">Course</a>
+<div class="dropdown"><button class="dropbtn">Course Modules ﹀</button><div class="dropmenu">
+<a href="../units/unit-1.html"><b>UNIT I</b> Review of Basic Designs</a><a href="../units/unit-2.html"><b>UNIT II</b> Factorial Experiments</a><a href="../units/unit-3.html"><b>UNIT III</b> General Block Designs</a><a href="../units/unit-4.html"><b>UNIT IV</b> Nested and Split-Plot Designs</a><a href="../units/unit-5.html"><b>UNIT V</b> Response Surface Methodology</a></div></div>
+<a href="../practicals/r-practicals.html">R Practicals</a><a href="../practicals/python-practicals.html">Python</a><a href="../interactive/index.html">Interactive</a><a href="../examples/index.html">Assessment</a><a href="../resources/index.html">Resources</a></nav></div></header><section class="pagehero"><div class="crumb"><a href="../index.html">Home</a> / Python Practicals</div><h1>Python Practicals</h1><p>Python-based statistical analysis and visualisation exercises for Units I–V</p></section><main class="content">
+<section class="card"><h2>Python practicals – learning pathway</h2><p>Use Python with NumPy, pandas, statsmodels and Matplotlib. Install the packages in a suitable Python environment using <code>pip install numpy pandas statsmodels matplotlib</code>.</p>
+<h2>Practical 1 – CRD and one-way ANOVA</h2><pre><code>import pandas as pd
+from statsmodels.formula.api import ols
+from statsmodels.stats.anova import anova_lm
+from statsmodels.stats.multicomp import pairwise_tukeyhsd
+
+df = pd.DataFrame({
+    "treatment": ["A"]*3 + ["B"]*3 + ["C"]*3,
+    "response": [8, 9, 7, 12, 11, 13, 10, 9, 11]
+})
+model = ols("response ~ C(treatment)", data=df).fit()
+print(anova_lm(model, typ=2))
+print(pairwise_tukeyhsd(df["response"], df["treatment"]))</code></pre>
+<p>Interpret the treatment F-test and Tukey pairwise comparisons. Inspect residuals and assess assumptions before drawing conclusions.</p>
+<h2>Practical 2 – 2² factorial effects</h2><pre><code>import pandas as pd
+d = pd.DataFrame({
+    "A": [-1, 1, -1, 1],
+    "B": [-1, -1, 1, 1],
+    "y": [20, 28, 24, 36]
+})
+d["AB"] = d["A"] * d["B"]
+effects = {
+    "A": d.loc[d.A == 1, "y"].mean() - d.loc[d.A == -1, "y"].mean(),
+    "B": d.loc[d.B == 1, "y"].mean() - d.loc[d.B == -1, "y"].mean(),
+    "AB": (d["AB"] * d["y"]).sum() / 2
+}
+print(effects)</code></pre>
+<p>These are effect estimates based on treatment means. Replication or another defensible error estimate is required for inferential tests.</p>
+<h2>Practical 3 – BIBD parameter identities</h2><pre><code>v, b, r, k, lam = 7, 7, 3, 3, 1
+assert b*k == v*r
+assert lam*(v-1) == r*(k-1)
+print("BIBD parameter identities verified")</code></pre>
+<h2>Practical 4 – Split-plot data structure</h2><pre><code>import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(123)
+rows = []
+for block in range(1, 5):
+    for A in ["A1", "A2"]:       # whole-plot factor
+        whole_error = rng.normal(0, 1)
+        for B in ["B1", "B2", "B3"]:  # subplot factor
+            y = 20 + (A == "A2")*2 + (B == "B2") + whole_error + rng.normal()
+            rows.append((block, A, B, y))
+sp = pd.DataFrame(rows, columns=["block", "A", "B", "y"])
+print(sp.head())</code></pre>
+<p>Identify which rows share a whole plot. For inferential analysis, fit a mixed-effects model that represents the whole-plot randomisation stratum; an ordinary one-way ANOVA on all rows is not appropriate.</p>
+<h2>Practical 5 – Fit a second-order response model</h2><pre><code>import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+
+d = pd.DataFrame([(x1, x2) for x1 in [-1, 0, 1]
+                            for x2 in [-1, 0, 1]],
+                 columns=["x1", "x2"])
+d["y"] = (100 + 3*d.x1 + 2*d.x2 - 1.5*d.x1*d.x2
+          - 4*d.x1**2 - 2*d.x2**2)
+model = smf.ols("y ~ x1 + x2 + I(x1**2) + I(x2**2) + x1:x2",
+                data=d).fit()
+print(model.summary())</code></pre>
+<h2>Student submission checklist</h2><ul><li>Provide Python version and package versions.</li><li>Include dataset description and design structure.</li><li>Show reproducible code, output and interpretation.</li><li>Explain assumptions, limitations and the role of randomisation.</li></ul></section></main><footer><strong>Developed and academically curated by Dr. K. Manoj</strong><br>Assistant Professor of Statistics · Department of Statistics · School of Mathematical Sciences<br>Manonmaniam Sundaranar University, Tirunelveli, Tamil Nadu, India<small>Design of Experiments · M.Sc. Statistics · Syllabus Version 2026–2027</small></footer><script src="../assets/script.js"></script></body></html>

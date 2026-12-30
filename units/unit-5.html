@@ -22,8 +22,13 @@ footer{text-align:center;color:var(--muted);padding:28px}@media(max-width:850px)
 .unit-path a:hover{background:#087e8b;color:#fff}.unit-path .home{background:#087e8b;border-color:#087e8b;color:#fff}
 .unit-path .current{background:#fff;color:#102a43;border-color:#fff}.unit-path .disabled{opacity:.42}
 @media(max-width:650px){.unit-path{justify-content:flex-start}.unit-path a{font-size:12px;padding:6px 8px}}
+</style><style>
+.unit-journey{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#102a43;padding:12px 16px;margin:0;font:600 13px/1.35 system-ui,sans-serif}
+.unit-journey a{color:#e3f5f4;text-decoration:none;border:1px solid #54758d;border-radius:7px;padding:7px 10px}
+.unit-journey a:hover{background:#087e8b}.unit-journey .home{background:#087e8b;border-color:#087e8b;color:white}
+.unit-journey .active{background:white;color:#102a43;border-color:white}
 </style></head>
-<body><nav class="unit-path"><a class="home" href="../index.html">⌂ Course Home</a><a href="unit-4.html">← Previous unit</a><a class="" href="unit-1.html">Unit I · Basic Designs</a><a class="" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="current" href="unit-5.html">Unit V · Response Surface</a><span class="disabled">Next unit →</span></nav>
+<body><nav class="unit-journey"><a class="home" href="../index.html">⌂ Course Home</a><a href="unit-4.html">← Previous</a><a class="" href="unit-1.html">Unit I · Basic Designs</a><a class="" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="active" href="unit-5.html">Unit V · Response Surface</a></nav><nav class="unit-path"><a class="home" href="../index.html">⌂ Course Home</a><a href="unit-4.html">← Previous unit</a><a class="" href="unit-1.html">Unit I · Basic Designs</a><a class="" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="current" href="unit-5.html">Unit V · Response Surface</a><span class="disabled">Next unit →</span></nav>
 <header><div class="eyebrow">M.Sc. Statistics · Course 30 · Unit V</div><h1>Response Surface Methodology</h1><p>Explore how designed experiments and regression models can be combined to understand, model and optimise a response influenced by several quantitative factors.</p></header>
 <nav><a href="../index.html">Course Home</a><a href="#intro">Introduction</a><a href="#first">First-order designs</a><a href="#steepest">Steepest ascent</a><a href="#second">Second-order designs</a><a href="#rotatable">Rotatability</a><a href="#applications">Applications</a><a href="#quiz">Knowledge check</a></nav>
 <main><div class="layout"><div>
@@ -104,4 +109,4 @@ footer{text-align:center;color:var(--muted);padding:28px}@media(max-width:850px)
 <footer>Design of Experiments · M.Sc. Statistics · Developed and academically curated by Dr. K. Manoj</footer>
 <script>
 document.querySelectorAll('.quiz').forEach(q=>{const ans=q.dataset.answer;q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const f=q.querySelector('.feedback');if(b.dataset.choice===ans){f.textContent='Correct. Well done!';f.className='feedback correct'}else{f.textContent='Not quite. Review the related concept and try again.';f.className='feedback incorrect'}}))});
-</script><nav class="unit-path"><a class="home" href="../index.html">⌂ Return to Course Home</a><a href="unit-4.html">← Previous unit</a><span class="disabled">Next unit →</span></nav></body></html>
+</script><nav class="unit-path"><a class="home" href="../index.html">⌂ Return to Course Home</a><a href="unit-4.html">← Previous unit</a><span class="disabled">Next unit →</span></nav><nav class="unit-journey"><a class="home" href="../index.html">⌂ Return to Course Home</a><a href="unit-4.html">← Previous</a></nav></body></html>

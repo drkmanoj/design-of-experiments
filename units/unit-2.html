@@ -30,8 +30,13 @@ aside .card{position:sticky;top:65px;padding:17px}aside a{display:block;color:#2
 .unit-path a:hover{background:#087e8b;color:#fff}.unit-path .home{background:#087e8b;border-color:#087e8b;color:#fff}
 .unit-path .current{background:#fff;color:#102a43;border-color:#fff}.unit-path .disabled{opacity:.42}
 @media(max-width:650px){.unit-path{justify-content:flex-start}.unit-path a{font-size:12px;padding:6px 8px}}
+</style><style>
+.unit-journey{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#102a43;padding:12px 16px;margin:0;font:600 13px/1.35 system-ui,sans-serif}
+.unit-journey a{color:#e3f5f4;text-decoration:none;border:1px solid #54758d;border-radius:7px;padding:7px 10px}
+.unit-journey a:hover{background:#087e8b}.unit-journey .home{background:#087e8b;border-color:#087e8b;color:white}
+.unit-journey .active{background:white;color:#102a43;border-color:white}
 </style></head>
-<body><nav class="unit-path"><a class="home" href="../index.html">⌂ Course Home</a><a href="unit-1.html">← Previous unit</a><a class="" href="unit-1.html">Unit I · Basic Designs</a><a class="current" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="" href="unit-5.html">Unit V · Response Surface</a><a href="unit-3.html">Next unit →</a></nav>
+<body><nav class="unit-journey"><a class="home" href="../index.html">⌂ Course Home</a><a href="unit-1.html">← Previous</a><a class="" href="unit-1.html">Unit I · Basic Designs</a><a class="active" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="" href="unit-5.html">Unit V · Response Surface</a><a href="unit-3.html">Next →</a></nav><nav class="unit-path"><a class="home" href="../index.html">⌂ Course Home</a><a href="unit-1.html">← Previous unit</a><a class="" href="unit-1.html">Unit I · Basic Designs</a><a class="current" href="unit-2.html">Unit II · Factorial Experiments</a><a class="" href="unit-3.html">Unit III · Block Designs</a><a class="" href="unit-4.html">Unit IV · Nested & Split-Plot</a><a class="" href="unit-5.html">Unit V · Response Surface</a><a href="unit-3.html">Next unit →</a></nav>
 <header><div style="letter-spacing:.12em;text-transform:uppercase;color:#b9d9dc;font-size:.78rem;font-weight:700">M.Sc. Statistics · Course 30 · Design of Experiments</div>
 <h1>Unit II: Factorial Experiments</h1>
 <p>Discover how experiments can study several factors together, reveal interactions and use carefully chosen fractions when a full experiment is too large.</p>
@@ -127,4 +132,4 @@ q5:"The effect is confounded in one replicate but can be estimated from the repl
 q6:"A 2⁵ full factorial requires 32 combinations. A fractional design uses fewer runs, at the cost of aliasing."
 };
 function check(btn){let box=btn.closest('.quiz'),pick=box.querySelector('input:checked'),out=box.querySelector('.feedback');out.style.display='block';if(!pick){out.textContent='Please select an option first.';return;}let ok=pick.value===box.dataset.answer;out.style.background=ok?'#eaf4ee':'#fff2df';out.textContent=(ok?'Good work. ':'Review the concept. ')+feedback[box.querySelector('input').name];}
-</script><nav class="unit-path"><a class="home" href="../index.html">⌂ Return to Course Home</a><a href="unit-1.html">← Previous unit</a><a href="unit-3.html">Next unit →</a></nav></body></html>
+</script><nav class="unit-path"><a class="home" href="../index.html">⌂ Return to Course Home</a><a href="unit-1.html">← Previous unit</a><a href="unit-3.html">Next unit →</a></nav><nav class="unit-journey"><a class="home" href="../index.html">⌂ Return to Course Home</a><a href="unit-1.html">← Previous</a><a href="unit-3.html">Next →</a></nav></body></html>
